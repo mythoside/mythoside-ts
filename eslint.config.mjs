@@ -1,10 +1,16 @@
 import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import NextVitals from "eslint-config-next/core-web-vitals";
+import NextTs from "eslint-config-next/typescript";
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
+const EslintConfig = defineConfig([
+  ...NextVitals,
+  ...NextTs,
+  {
+    // Design tokens are named roles: two roles may share a value on purpose
+    // (HoverRow and Paper are both white) and must stay free to diverge.
+    files: ["src/Design/Tokens/**"],
+    rules: { "@typescript-eslint/no-duplicate-enum-values": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -17,4 +23,4 @@ const eslintConfig = defineConfig([
   ]),
 ]);
 
-export default eslintConfig;
+export default EslintConfig;

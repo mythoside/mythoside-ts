@@ -265,7 +265,8 @@ Breadcrumb, Button, Card, List, and Typography come from the Stitch export. Ever
 
 These keep the design consistent with the local-first desktop app; they are not visual rules.
 
-- **No CSS framework is assumed.** Tokens map to CSS custom properties; the prose measure is `max-width: 68ch`, not a framework class.
+- **Tokens live in code as TypeScript enums** in `src/Design/Tokens/` (`Color`, `Spacing`, `Radius`, `Layout`, `Size`, `TextStyle` with `TextStyles`, `Shadow`, `Duration`, …), imported from `@/Design/Tokens`. Components use these, never raw values. Change a value here and there together.
+- **No CSS framework is assumed.** The prose measure is `max-width: 68ch`, not a framework class.
 - **Nothing is loaded from the network:** fonts and icons ship inside the app bundle.
 - **Window:** the desktop shell must open at `1440×900` with a minimum size of `1024×700` (see Layout). The current `src-tauri/tauri.conf.json` still has the scaffold's `800×600` and needs updating.
 
