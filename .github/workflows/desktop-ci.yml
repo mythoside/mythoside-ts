@@ -34,10 +34,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Type-check
-        run: npx tsc --noEmit
-
-      - name: Build static export
+      # next build also type-checks; a bare `tsc` would run before Next generates
+      # its route types (LayoutProps etc.) and fail on a fresh checkout.
+      - name: Type-check and build static export
         run: npm run build
 
       - name: Set up Rust
