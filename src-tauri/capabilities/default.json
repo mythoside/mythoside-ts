@@ -1,14 +1,11 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Capability for the main window",
-  "windows": ["main"],
+  "description": "enables the default permissions",
+  "windows": [
+    "main"
+  ],
   "permissions": [
-    "core:default",
-    "opener:default",
-    {
-      "identifier": "shell:allow-execute",
-      "allow": [{ "name": "mythoside-core", "sidecar": true, "args": true }]
-    }
+    "core:default"
   ]
 }

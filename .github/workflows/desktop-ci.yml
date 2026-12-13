@@ -6,11 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   build:
+    # The name is a required status check in the main branch ruleset: keep it in step.
     name: Build & Validate
     runs-on: ubuntu-latest
 
@@ -21,21 +25,22 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
-
-      - name: Install exact npm version matching devEngines
-        run: npm install -g npm@12.0.1
+          node-version: "24"
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Run TypeScript & Vite build
+      - name: Lint
+        run: npm run lint
+
+      # next build also type-checks; a bare `tsc` would run before Next generates
+      # its route types (LayoutProps etc.) and fail on a fresh checkout.
+      - name: Type-check and build static export
         run: npm run build
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: "1.95.0" # keep in step with rust-toolchain.toml
+        uses: dtolnay/rust-toolchain@stable
 
       - name: Cache Cargo dependencies
         uses: swatinem/rust-cache@v2
@@ -45,10 +50,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libgtk-3-dev
-
-      - name: Prepare Tauri sidecar binary
-        run: node scripts/prepare-sidecar.mjs
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
 
       - name: Check Tauri Rust backend
         run: cargo check --manifest-path src-tauri/Cargo.toml
