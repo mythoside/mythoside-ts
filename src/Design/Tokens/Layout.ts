@@ -16,4 +16,7 @@ export enum Layout {
   ManuscriptSheetPadding = 48,
   /** The desk around the manuscript sheet never shrinks below this. */
   ManuscriptMinDeskWidth = 720,
+
+  /** Dialog sheet width (proposed). */
+  DialogWidth = 480,
 }

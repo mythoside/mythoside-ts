@@ -82,6 +82,7 @@ Interactive states remain understated and consistent across all surfaces:
 - **Focus:** `2px solid #955D45` with `2px` offset on every interactive button, link, input, and navigation row, shown for keyboard focus (`:focus-visible`). It keeps 4.5:1 or more against every surface.
 - **Disabled:** `45%` opacity with no pointer cursor (`pointer-events: none`). Disabled controls are exempt from contrast rules but must still have a visible label.
 - **Error:** The control's border turns `danger`, and a message in `danger` text sits below it and names the fix ("Title can't be empty"). The message is linked with `aria-describedby`; color is never the only signal.
+- **Text selection (proposed):** `terracotta-soft` background with `ink` text (12.6:1), never the system blue.
 - **Loading:** Text only ("Loading chapters…") in `ink-muted`, no spinner. Show it only if loading takes longer than about 300ms.
 
 ```yaml
@@ -248,7 +249,7 @@ Breadcrumb, Button, Card, List, and Typography come from the Stitch export. Ever
 - **Card:** `12px` radius, `border` hairline; `stationery` on the desk, `paper` when elevated. Interactive cards follow the Hover rule. Variants: `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`.
 - **List:** `8px` rows; a two-line row puts metadata in `ink-muted`; trailing actions show on hover and on focus within the row, never only on hover. Rows follow the Hover, Active, and Selected states. Variants: `list-single`, `list-two-line`, `list-leading-icon`, `list-trailing-action`, `list-interactive`, `list-interactive-2`.
 - **Input & textarea (proposed):** `paper` fill, `1px` `border-control` border, `8px` radius, `36px` height for single-line inputs, `body-md` text, and a placeholder in `ink-muted`. The label sits above the field in `label-md`; placeholders never replace labels. Error state as in States.
-- **Dialog (proposed):** A `paper` sheet with a `12px` radius, a hairline border, and the soft shadow, over the desk dimmed with `rgba(42, 39, 36, 0.24)` (a flat tint, no blur). Title in `headline-md`, actions bottom-right, secondary before primary, one primary (or one danger) action. Focus moves into the dialog on open, stays trapped while open, and returns to the trigger on close; `Esc` closes it.
+- **Dialog (proposed):** A `480px` wide `paper` sheet with a `12px` radius, a hairline border, and the soft shadow, over the desk dimmed with `rgba(42, 39, 36, 0.24)` (a flat tint, no blur). Title in `headline-md`, actions bottom-right, secondary before primary, one primary (or one danger) action. Focus moves into the dialog on open, stays trapped while open, and returns to the trigger on close; `Esc` closes it.
 - **Menu & popover (proposed):** `paper`, `8px` radius, hairline border, soft shadow, `8px` padding; items follow the list Hover rule. Fully keyboard operable (arrow keys, `Enter`, `Esc`).
 - **Tooltip (proposed):** `ink` background with `paper` text (14.9:1), `label-md`, `6px` radius. Shown on hover and focus after a short delay; never holds information that is not available elsewhere.
 - **Navigation tree (proposed):** Lives on the stationery sidebar: Series → Book → Chapter, with rows `32px` tall, `16px` indentation per level, and chevrons in `ink-muted` to expand and collapse. Rows follow the Hover and Active states. Keyboard: arrow keys move and expand, `Enter` opens.
