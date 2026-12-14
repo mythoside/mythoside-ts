@@ -8,8 +8,10 @@ export { ReferenceDesk } from "./ReferenceDesk";
 export { type PanelToggle, TopBar, type TopBarProps } from "./TopBar";
 export {
   type BookEntry,
+  type BookMentions,
   BookLabel,
   type ChapterEntry,
+  type ChapterMention,
   ChapterLabel,
   CountLabel,
   ReferencePage,

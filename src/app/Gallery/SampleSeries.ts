@@ -1,8 +1,15 @@
-import type { BookEntry } from "@/Shell";
+import { type BookEntry, ReferencePage } from "@/Shell";
 
 // Sample content from the Stitch export, for development pages only. The app
 // itself shows nothing but the writer's own files (DESIGN.md › Counts are real).
 export const SampleSeriesTitle = "The Ashfall Cycle";
+
+/** Where each reference page's specimen lives, for the navigation tree. */
+export const ReferenceRoutes: Readonly<Record<ReferencePage, string>> = {
+  [ReferencePage.Characters]: "/Gallery/Characters",
+  [ReferencePage.Locations]: "/Gallery/Locations",
+  [ReferencePage.Timeline]: "/Gallery/Timeline",
+};
 
 export const SampleBooks: readonly BookEntry[] = [
   {

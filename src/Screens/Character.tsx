@@ -15,24 +15,15 @@ import {
   TextStyle,
   TextStyles,
 } from "@/Design/Tokens";
-import { BookLabel, type CharacterFact, CountLabel, FactList, MentionCard, ReferenceDesk } from "@/Shell";
-
-/** One chapter the character appears in, with the sentence they first appear in there. */
-export type ChapterMention = {
-  ChapterId: string;
-  /** "1 · Saltlight" */
-  Chapter: string;
-  Excerpt: string;
-};
-
-/** A book's mentions; books keep their place in the series for "Book I". */
-export type BookMentions = {
-  BookId: string;
-  /** Zero-based position of the book in the series. */
-  BookIndex: number;
-  BookTitle: string;
-  Mentions: readonly ChapterMention[];
-};
+import {
+  BookLabel,
+  type BookMentions,
+  type CharacterFact,
+  CountLabel,
+  FactList,
+  MentionCard,
+  ReferenceDesk,
+} from "@/Shell";
 
 type CharacterProps = {
   SeriesTitle: string;

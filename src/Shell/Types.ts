@@ -12,6 +12,23 @@ export type BookEntry = {
   Chapters: readonly ChapterEntry[];
 };
 
+/** A chapter that mentions a character or a place, with the sentence the mention sits in. */
+export type ChapterMention = {
+  ChapterId: string;
+  /** "1 · Saltlight" */
+  Chapter: string;
+  Excerpt: string;
+};
+
+/** A book's mentions; books keep their place in the series for "Book I". */
+export type BookMentions = {
+  BookId: string;
+  /** Zero-based position of the book in the series. */
+  BookIndex: number;
+  BookTitle: string;
+  Mentions: readonly ChapterMention[];
+};
+
 /** The series-wide pages under the chapter list. */
 export enum ReferencePage {
   Characters = "characters",

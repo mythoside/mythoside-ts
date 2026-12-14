@@ -14,11 +14,20 @@ type MentionCardProps = {
   Excerpt: string;
   /** The character page's cards get more room than the context panel's. */
   IsRoomy?: boolean;
+  /** Stationery when the card sits on a paper sheet, so it stands apart from it. */
+  Fill?: Surface.Paper | Surface.Stationery;
   OnOpen?: () => void;
 };
 
-/** A paper card that opens the chapter a character is mentioned in, following the Hover rule. */
-export function MentionCard({ Chapter, Book, Excerpt, IsRoomy = false, OnOpen }: MentionCardProps) {
+/** A card that opens the chapter a character or place is mentioned in, following the Hover rule. */
+export function MentionCard({
+  Chapter,
+  Book,
+  Excerpt,
+  IsRoomy = false,
+  Fill = Surface.Paper,
+  OnOpen,
+}: MentionCardProps) {
   const { IsHovered, IsFocusVisible, Handlers } = useInteraction();
 
   return (
@@ -33,7 +42,7 @@ export function MentionCard({ Chapter, Book, Excerpt, IsRoomy = false, OnOpen }:
         width: "100%",
         padding: IsRoomy ? Spacing.Lg : Spacing.Md,
         textAlign: "left",
-        background: IsHovered ? HoverColorOn(Surface.Paper) : Color.Paper,
+        background: IsHovered ? HoverColorOn(Fill) : Fill === Surface.Paper ? Color.Paper : Color.Stationery,
         border: `${Size.BorderWidth}px solid ${Color.Border}`,
         borderRadius: Radius.Lg,
         cursor: "pointer",

@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { SaveState } from "@/Components";
-import { type BookMentions, Character, type CharacterEntry, Characters } from "@/Screens";
-import { type CharacterFact, NavigationSidebar, ReferencePage } from "@/Shell";
-import { SampleBooks, SampleSeriesTitle } from "../SampleSeries";
+import { Character, type CharacterEntry, Characters } from "@/Screens";
+import { type BookMentions, type CharacterFact, NavigationSidebar, ReferencePage } from "@/Shell";
+import { ReferenceRoutes, SampleBooks, SampleSeriesTitle } from "../SampleSeries";
 
 // Sample content from the Stitch export, for this development page only.
 const Cast: readonly CharacterEntry[] = [
@@ -123,6 +123,7 @@ export function CharactersSpecimen({ IsEmpty = false }: { IsEmpty?: boolean }) {
       OnOpenChapter={() => Router.push("/Gallery/WritingDesk")}
       OnOpenReference={(Page) => {
         if (Page === ReferencePage.Characters) SetOpenId(undefined);
+        else Router.push(ReferenceRoutes[Page]);
       }}
     />
   );
