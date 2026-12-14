@@ -10,6 +10,7 @@ import {
   ManuscriptSheet,
   NavigationSidebar,
   ProseParagraph,
+  WordCountLabel,
   WritingDesk,
 } from "@/Shell";
 
@@ -96,7 +97,7 @@ export function WritingDeskSpecimen() {
           { Label: Book.Title, OnOpen: () => {} },
           { Label: ChapterLabel(Chapter) },
         ],
-        WordCount: HasText ? 1840 : 0,
+        Summary: WordCountLabel(HasText ? 1840 : 0),
         SaveState: SaveState.Saved,
       }}
       Navigation={<NavigationSidebar Books={Books} CurrentChapterId={Chapter.Id} OnOpenChapter={SetChapterId} />}

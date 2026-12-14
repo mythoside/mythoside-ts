@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { Button, ButtonVariant, Card, Icon, IconName, type SaveState } from "@/Components";
+import { Button, ButtonVariant, Card, EmptyState, Icon, IconName, type SaveState } from "@/Components";
 import { FocusRing } from "@/Design/Interaction";
 import { Surface, SurfaceProvider } from "@/Design/Surface";
 import {
@@ -9,7 +9,6 @@ import {
   FontWeight,
   Layout,
   Radius,
-  Shadow,
   Size,
   Spacing,
   TabularNumbers,
@@ -17,7 +16,7 @@ import {
   TextStyles,
 } from "@/Design/Tokens";
 import { useInteraction } from "@/Hooks/useInteraction";
-import { BookLabel, CountLabel, ReferencePage, TopBar } from "@/Shell";
+import { BookLabel, CountLabel, ReferencePage, TopBar, TotalWordCountLabel, WordCountLabel } from "@/Shell";
 
 /** One book of the series, as its card shows it. */
 export type OverviewBook = {
@@ -205,40 +204,6 @@ function ReferenceCard({
   );
 }
 
-/** Empty state on a paper sheet: the series has no books yet. */
-function NoBooks({ OnNewBook }: { OnNewBook?: () => void }) {
-  return (
-    <section
-      aria-labelledby="NoBooksHeading"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: Spacing.Lg,
-        padding: Spacing.Xxxl,
-        textAlign: "center",
-        background: Color.Paper,
-        border: `${Size.BorderWidth}px solid ${Color.Border}`,
-        borderRadius: Radius.Lg,
-        boxShadow: Shadow.Sheet,
-      }}
-    >
-      <div style={{ display: "flex", flexDirection: "column", gap: Spacing.Xs, maxWidth: Layout.EmptyStateTextWidth }}>
-        <h2 id="NoBooksHeading" style={HeadingStyle}>
-          No books yet
-        </h2>
-        <p style={{ ...TextStyles[TextStyle.ProseMd], color: Color.InkMuted, margin: 0 }}>
-          Begin by creating the first volume in reading order. Characters, locations, and timeline notes can be added as
-          you write.
-        </p>
-      </div>
-      <Button Variant={ButtonVariant.Primary} onClick={OnNewBook}>
-        Add the first book
-      </Button>
-    </section>
-  );
-}
-
 /**
  * The series overview: the series title, its books in reading order as
  * stationery cards, and paper cards for the series reference pages. A series
@@ -272,8 +237,7 @@ export function SeriesOverview({
           },
           { Label: Title },
         ]}
-        WordCount={TotalWords}
-        IsSeriesTotal={HasBooks}
+        Summary={HasBooks ? TotalWordCountLabel(TotalWords) : WordCountLabel(0)}
         SaveState={State}
         OnRetrySave={OnRetrySave}
       />
@@ -337,7 +301,12 @@ export function SeriesOverview({
             </section>
           </>
         ) : (
-          <NoBooks OnNewBook={OnNewBook} />
+          <EmptyState
+            Title="No books yet"
+            Description="Begin by creating the first volume in reading order. Characters, locations, and timeline notes can be added as you write."
+            ActionLabel="Add the first book"
+            OnAction={OnNewBook}
+          />
         )}
       </main>
     </div>

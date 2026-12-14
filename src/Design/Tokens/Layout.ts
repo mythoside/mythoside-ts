@@ -24,6 +24,10 @@ export enum Layout {
   SeriesOverviewWidth = 1024,
   /** Series title and description above the book cards. */
   SeriesIntroWidth = 672,
+  /** Content column of the characters, locations and timeline pages, padding excluded. */
+  ReferencePageWidth = 1024,
+  /** Content column of a single character's page, padding excluded. */
+  CharacterPageWidth = 896,
   /** Sentence under an empty state's heading. */
   EmptyStateTextWidth = 448,
 
