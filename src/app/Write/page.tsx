@@ -22,7 +22,14 @@ import {
   WordCountLabel,
   WritingDesk,
 } from "@/Shell";
-import { CenteredOnDesk, type SeriesContext, SeriesFrame, SeriesNavigation } from "../SeriesFrame";
+import {
+  CenteredOnDesk,
+  type ChapterTarget,
+  NewChapterDialog,
+  type SeriesContext,
+  SeriesFrame,
+  SeriesNavigation,
+} from "../SeriesFrame";
 
 /** Typing pauses this long before the chapter is written to disk. */
 const SaveDelayMs = 600;
@@ -74,8 +81,9 @@ function ChapterCharacters({
   );
 }
 
-function Desk({ Dir, Data, Router, Query }: SeriesContext) {
+function Desk({ Dir, Data, Router, Query, Reload }: SeriesContext) {
   const [ChapterId, SetChapterId] = useState(Query.get("Chapter") ?? undefined);
+  const [FirstChapterBook, SetFirstChapterBook] = useState<ChapterTarget>();
   // Text typed in this visit, by chapter id; it wins over what was read from disk.
   const [Drafts, SetDrafts] = useState<Record<string, string>>({});
   const [Save, SetSave] = useState(SaveState.Saved);
@@ -117,14 +125,44 @@ function Desk({ Dir, Data, Router, Query }: SeriesContext) {
   const Chapters = Books.flatMap((Book) => Book.Chapters.map((Chapter) => ({ Book, Chapter })));
   const Open = Chapters.find(({ Chapter }) => Chapter.Id === ChapterId) ?? Chapters[0];
 
+  const OpenChapter = (Id: string) => {
+    void Flush();
+    SetChapterId(Id);
+    Router.replace(WriteHref(Dir, Id));
+  };
+
+  // A new chapter is read back with the rest of the series before it opens.
+  const OpenNewChapter = async (Id: string) => {
+    await Reload();
+    OpenChapter(Id);
+  };
+
   if (!Open) {
+    const FirstBook = Books[0];
     return (
       <CenteredOnDesk>
-        <EmptyState
-          Title="No chapters yet"
-          Description="This series has no chapters to write in yet."
-          ActionLabel="Back to the series"
-          OnAction={OpenSeries}
+        {FirstBook ? (
+          <EmptyState
+            Title="No chapters yet"
+            Description={`Begin ${FirstBook.Title} with its first chapter.`}
+            ActionLabel="Add the first chapter"
+            OnAction={() => SetFirstChapterBook(FirstBook)}
+          />
+        ) : (
+          <EmptyState
+            Title="No chapters yet"
+            Description="This series has no books to write in yet."
+            ActionLabel="Back to the series"
+            OnAction={OpenSeries}
+          />
+        )}
+        <NewChapterDialog
+          Book={FirstChapterBook}
+          OnClose={() => SetFirstChapterBook(undefined)}
+          OnCreated={async (Id) => {
+            await OpenNewChapter(Id);
+            SetFirstChapterBook(undefined);
+          }}
         />
       </CenteredOnDesk>
     );
@@ -139,12 +177,6 @@ function Desk({ Dir, Data, Router, Query }: SeriesContext) {
     SetSave(SaveState.Saving);
     clearTimeout(Timer.current);
     Timer.current = setTimeout(() => void Flush(), SaveDelayMs);
-  };
-
-  const OpenChapter = (Id: string) => {
-    void Flush();
-    SetChapterId(Id);
-    Router.replace(WriteHref(Dir, Id));
   };
 
   const ChapterCharacterList = Chapter.CharacterIds.flatMap(
@@ -163,7 +195,15 @@ function Desk({ Dir, Data, Router, Query }: SeriesContext) {
         SaveState: Save,
         OnRetrySave: () => void Flush(),
       }}
-      Navigation={<SeriesNavigation Dir={Dir} Data={Data} ChapterId={Chapter.Id} OnOpenChapter={OpenChapter} />}
+      Navigation={
+        <SeriesNavigation
+          Dir={Dir}
+          Data={Data}
+          ChapterId={Chapter.Id}
+          OnOpenChapter={OpenChapter}
+          OnChapterCreated={OpenNewChapter}
+        />
+      }
       PanelLabel="Character sheet"
       Panel={
         <ChapterCharacters

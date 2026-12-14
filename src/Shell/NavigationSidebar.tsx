@@ -11,6 +11,8 @@ type NavigationSidebarProps = {
   CurrentReference?: ReferencePage;
   OnOpenChapter?: (ChapterId: string) => void;
   OnOpenReference?: (Page: ReferencePage) => void;
+  /** Adds a "New chapter" row under each book's chapters. */
+  OnNewChapter?: (BookId: string) => void;
 };
 
 const References: readonly { Page: ReferencePage; Label: string; Icon: IconName }[] = [
@@ -32,7 +34,8 @@ const Muted = { ...TextStyles[TextStyle.LabelMd], color: Color.InkMuted };
 
 /**
  * The stationery sidebar: each book's chapters under its title and chapter count,
- * then the series-wide reference pages (DESIGN.md › Navigation tree).
+ * with an optional "New chapter" row, then the series-wide reference pages
+ * (DESIGN.md › Navigation tree).
  */
 export function NavigationSidebar({
   Books,
@@ -40,6 +43,7 @@ export function NavigationSidebar({
   CurrentReference,
   OnOpenChapter,
   OnOpenReference,
+  OnNewChapter,
 }: NavigationSidebarProps) {
   return (
     <aside
@@ -82,6 +86,15 @@ export function NavigationSidebar({
                       />
                     </li>
                   ))}
+                  {OnNewChapter && (
+                    <li>
+                      <ListRow
+                        Title="New chapter"
+                        Leading={<Icon Name={IconName.Plus} Dimension={Size.IconSm} Tint={Color.InkMuted} />}
+                        OnOpen={() => OnNewChapter(Book.Id)}
+                      />
+                    </li>
+                  )}
                 </ul>
               </nav>
             </section>

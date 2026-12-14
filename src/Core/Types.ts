@@ -52,11 +52,14 @@ export type CoreLocation = {
   description: string;
 };
 
+export type NoteType = "lore" | "timeline";
+
 export type CoreNote = {
   id: string;
   seriesId: string;
   title: string;
-  noteType: "lore" | "timeline";
+  /** The core writes this field as `type`, not in camelCase like the rest. */
+  type: NoteType;
   createdAt: string;
   content: string;
 };
@@ -70,3 +73,5 @@ export type ListChaptersOutput = CoreWarnings & { chapters: { chapter: CoreChapt
 export type ListCharactersOutput = CoreWarnings & { characters: CoreCharacter[] };
 export type ListLocationsOutput = CoreWarnings & { locations: CoreLocation[] };
 export type ListNotesOutput = CoreWarnings & { notes: CoreNote[] };
+export type CreateSeriesOutput = { series: CoreSeries; projectDir: string };
+export type CreateBookOutput = { book: CoreBook; bookDir: string };
