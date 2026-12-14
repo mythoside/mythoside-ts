@@ -152,7 +152,7 @@ export function LocationEntries(Data: Manuscript): LocationEntry[] {
 
 /** Timeline notes. The core stores no date for them, so the date column stays empty. */
 export function TimelineNotes(Data: Manuscript): TimelineNote[] {
-  return Data.Notes.filter((Note) => Note.noteType === "timeline").map((Note) => ({
+  return Data.Notes.filter((Note) => Note.type === "timeline").map((Note) => ({
     Id: Note.id,
     Title: Note.title,
     Body: FirstParagraph(Note.content),

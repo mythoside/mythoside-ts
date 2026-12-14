@@ -1,4 +1,5 @@
 export { CallCore } from "./Client";
+export { CreateBook, CreateChapter, CreateCharacter, CreateLocation, CreateNote, CreateSeries } from "./Create";
 export {
   type Manuscript,
   type ManuscriptBook,

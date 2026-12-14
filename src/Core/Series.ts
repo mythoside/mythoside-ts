@@ -28,10 +28,13 @@ export async function GetSeries(ProjectDir: string): Promise<CoreSeries> {
 }
 
 export type SeriesOverviewData = {
+  SeriesId: string;
   Title: string;
   Description?: string;
   Books: OverviewBook[];
   ReferenceCounts: Record<ReferencePage, number>;
+  /** Each book's folder by book id, where its new chapters go. */
+  BookDirs: Readonly<Record<string, string>>;
   /** Where "Continue writing" goes: the last chapter of the last book that has one. */
   ContinueChapterId?: string;
 };
@@ -64,6 +67,8 @@ export async function ReadSeriesOverview(ProjectDir: string): Promise<SeriesOver
   );
 
   return {
+    SeriesId: Series.id,
+    BookDirs: Object.fromEntries(BookList.books.map(({ book: Book, bookDir: BookDir }) => [Book.id, BookDir])),
     Title: Series.title,
     Description: Series.description || undefined,
     Books,
@@ -71,7 +76,7 @@ export async function ReadSeriesOverview(ProjectDir: string): Promise<SeriesOver
     ReferenceCounts: {
       [ReferencePage.Characters]: CharacterList.characters.length,
       [ReferencePage.Locations]: LocationList.locations.length,
-      [ReferencePage.Timeline]: NoteList.notes.filter((Note) => Note.noteType === "timeline").length,
+      [ReferencePage.Timeline]: NoteList.notes.filter((Note) => Note.type === "timeline").length,
     },
   };
 }

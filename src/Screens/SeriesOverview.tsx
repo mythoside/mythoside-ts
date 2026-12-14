@@ -43,6 +43,8 @@ type SeriesOverviewProps = {
   OnOpenAllSeries?: () => void;
   OnContinueWriting?: () => void;
   OnNewBook?: () => void;
+  /** Offered on the card of a book that has no chapters yet. */
+  OnNewChapter?: (BookId: string) => void;
   OnOpenChapter?: (BookId: string, ChapterId: string) => void;
   OnOpenReference?: (Page: ReferencePage) => void;
 };
@@ -119,13 +121,16 @@ function BookCard({
   Book,
   Index,
   OnOpenChapter,
+  OnNewChapter,
 }: {
   Book: OverviewBook;
   Index: number;
   OnOpenChapter?: (BookId: string, ChapterId: string) => void;
+  OnNewChapter?: (BookId: string) => void;
 }) {
   const Resume = Book.ResumeChapter;
-  const HasFooter = Book.LastEdited !== undefined || Resume !== undefined;
+  const OffersFirstChapter = Book.ChapterCount === 0 && OnNewChapter !== undefined;
+  const HasFooter = Book.LastEdited !== undefined || Resume !== undefined || OffersFirstChapter;
 
   return (
     <article
@@ -171,6 +176,7 @@ function BookCard({
                 Open {Resume.Label}
               </TextLink>
             )}
+            {OffersFirstChapter && <TextLink OnOpen={() => OnNewChapter(Book.Id)}>Add the first chapter</TextLink>}
           </footer>
         )}
       </SurfaceProvider>
@@ -219,6 +225,7 @@ export function SeriesOverview({
   OnOpenAllSeries,
   OnContinueWriting,
   OnNewBook,
+  OnNewChapter,
   OnOpenChapter,
   OnOpenReference,
 }: SeriesOverviewProps) {
@@ -279,7 +286,13 @@ export function SeriesOverview({
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: Spacing.Lg }}>
                 {Books.map((Book, Index) => (
-                  <BookCard key={Book.Id} Book={Book} Index={Index} OnOpenChapter={OnOpenChapter} />
+                  <BookCard
+                    key={Book.Id}
+                    Book={Book}
+                    Index={Index}
+                    OnOpenChapter={OnOpenChapter}
+                    OnNewChapter={OnNewChapter}
+                  />
                 ))}
               </div>
             </section>

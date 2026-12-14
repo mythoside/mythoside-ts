@@ -25,12 +25,16 @@ export type ManuscriptChapter = {
 export type ManuscriptBook = {
   Id: string;
   Title: string;
+  /** The book's folder, which new chapters go into. */
+  Dir: string;
   /** Zero-based place in the series, for "Book I". */
   Index: number;
   Chapters: readonly ManuscriptChapter[];
 };
 
 export type Manuscript = {
+  /** Every new book, character, place and note is filed under it. */
+  SeriesId: string;
   SeriesTitle: string;
   /** Books in reading order, each with its chapters in order. */
   Books: readonly ManuscriptBook[];
@@ -62,6 +66,7 @@ export async function ReadManuscript(ProjectDir: string): Promise<Manuscript> {
       return {
         Id: Book.id,
         Title: Book.title,
+        Dir: BookDir,
         Index,
         Chapters: Chapters.map(({ chapter: Chapter, chapterPath: ChapterPath }, Position) => ({
           Id: Chapter.id,
@@ -76,6 +81,7 @@ export async function ReadManuscript(ProjectDir: string): Promise<Manuscript> {
   );
 
   return {
+    SeriesId: Series.id,
     SeriesTitle: Series.title,
     Books,
     Characters: ByName(CharacterList.characters, (Character) => Character.name),

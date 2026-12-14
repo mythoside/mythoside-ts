@@ -1,6 +1,7 @@
 export { Breadcrumb, type BreadcrumbItem } from "./Breadcrumb";
 export { Button, ButtonVariant, IconButton } from "./Button";
 export { Card } from "./Card";
+export { CreateDialog } from "./CreateDialog";
 export { Dialog } from "./Dialog";
 export { EmptyState } from "./EmptyState";
 export { Icon, IconName } from "./Icon";
