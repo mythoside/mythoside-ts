@@ -12,10 +12,12 @@ import { Color, IconStroke, Size } from "@/Design/Tokens";
  */
 
 export enum IconName {
+  BookOpen = "book-open",
   Check = "check",
   ChevronDown = "chevron-down",
   ChevronRight = "chevron-right",
   Ellipsis = "ellipsis",
+  FolderOpen = "folder-open",
   PanelRightClose = "panel-right-close",
   PanelRightOpen = "panel-right-open",
   Plus = "plus",
@@ -26,6 +28,12 @@ export enum IconName {
 const ViewBox = "0 0 24 24";
 
 const Shapes: Readonly<Record<IconName, ReactNode>> = {
+  [IconName.BookOpen]: (
+    <>
+      <path d="M12 5v16" />
+      <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+    </>
+  ),
   [IconName.Check]: (
     <>
       <path d="M20 6 9 17l-5-5" />
@@ -46,6 +54,11 @@ const Shapes: Readonly<Record<IconName, ReactNode>> = {
       <circle cx="12" cy="12" r="1" />
       <circle cx="19" cy="12" r="1" />
       <circle cx="5" cy="12" r="1" />
+    </>
+  ),
+  [IconName.FolderOpen]: (
+    <>
+      <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
     </>
   ),
   [IconName.PanelRightClose]: (
