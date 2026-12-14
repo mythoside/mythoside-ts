@@ -1,21 +1,43 @@
 "use client";
 
-import { useState } from "react";
-import { PickFolder } from "@/Platform";
-import { Landing } from "@/Screens";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { GetSeries, ListRecentSeries, SeriesHref } from "@/Core";
+import { IsDesktopApp, PickFolder } from "@/Platform";
+import { Landing, type RecentSeriesEntry } from "@/Screens";
 
-// No series are read from disk yet, so the recent list stays empty. Until they
-// are, the folder picked with "Open series folder" is shown in the footer.
+// The recent list is every series the core finds in the writer's Documents
+// folder. A picked folder opens only when it holds a series.yaml; otherwise its
+// path stays in the footer so the writer can see what was chosen.
 export default function Home() {
+  const Router = useRouter();
+  const [RecentSeries, SetRecentSeries] = useState<RecentSeriesEntry[]>([]);
   const [SeriesFolder, SetSeriesFolder] = useState<string>();
+
+  useEffect(() => {
+    if (!IsDesktopApp()) return;
+    ListRecentSeries()
+      .then(SetRecentSeries)
+      .catch((Failure: unknown) => console.error("Listing the series failed:", Failure));
+  }, []);
 
   const OpenSeriesFolder = () => {
     PickFolder("Open series folder")
-      .then((Folder) => {
-        if (Folder) SetSeriesFolder(Folder);
+      .then(async (Folder) => {
+        if (!Folder) return;
+        SetSeriesFolder(Folder);
+        await GetSeries(Folder);
+        Router.push(SeriesHref(Folder));
       })
-      .catch((Failure: unknown) => console.error("The folder picker failed:", Failure));
+      .catch((Failure: unknown) => console.error("Opening the series folder failed:", Failure));
   };
 
-  return <Landing RecentSeries={[]} LibraryPath={SeriesFolder} OnOpenSeriesFolder={OpenSeriesFolder} />;
+  return (
+    <Landing
+      RecentSeries={RecentSeries}
+      LibraryPath={SeriesFolder}
+      OnOpenSeriesFolder={OpenSeriesFolder}
+      OnOpenRecentSeries={(ProjectDir) => Router.push(SeriesHref(ProjectDir))}
+    />
+  );
 }
