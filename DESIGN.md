@@ -238,7 +238,7 @@ motion:
 
 The HTML sticker sheets from the design tool (`components/*.html` in the Stitch export, not checked into this repo) are **visual reference only**, not production code.
 
-Breadcrumb, Button, Card, List, and Typography come from the Stitch export. Every other entry below is marked **(proposed)**: it is not in the export and was written to fill a gap, so it can change once it is designed or built.
+Breadcrumb, Button, Card, List, and Typography come from the Stitch export's sticker sheets; Top bar, Navigation tree, Save status, and Context panel come from its screens. Every other entry below is marked **(proposed)**: it is not in the export and was written to fill a gap, so it can change once it is designed or built.
 
 - **Breadcrumb:** `body-md` in `ink-muted`, `/` or chevron separators, the current page in `ink`. Each ancestor is a link with a focus ring. Variants: `breadcrumb-standard`, `breadcrumb-with-icon`.
 - **Button:**
@@ -253,14 +253,15 @@ Breadcrumb, Button, Card, List, and Typography come from the Stitch export. Ever
 - **Dialog (proposed):** A `480px` wide `paper` sheet with a `12px` radius, a hairline border, and the soft shadow, over the desk dimmed with `rgba(42, 39, 36, 0.24)` (a flat tint, no blur). Title in `headline-md`, actions bottom-right, secondary before primary, one primary (or one danger) action. Focus moves into the dialog on open, stays trapped while open, and returns to the trigger on close; `Esc` closes it.
 - **Menu & popover (proposed):** `paper`, `8px` radius, hairline border, soft shadow, `8px` padding; items follow the list Hover rule. Fully keyboard operable (arrow keys, `Enter`, `Esc`).
 - **Tooltip (proposed):** `ink` background with `paper` text (14.9:1), `label-md`, `6px` radius. Shown on hover and focus after a short delay; never holds information that is not available elsewhere.
-- **Navigation tree (proposed):** Lives on the stationery sidebar: Series → Book → Chapter, with rows `32px` tall, `16px` indentation per level, and chevrons in `ink-muted` to expand and collapse. Rows follow the Hover and Active states. Keyboard: arrow keys move and expand, `Enter` opens.
-- **Top bar (proposed):** On the desk: breadcrumb on the left, save status and the context panel toggle on the right. No account, share, or notification controls.
-- **Save status (proposed):** Three states, all in `label-md`. "Saving…" in `ink-muted` with no icon; "Saved to disk" in `ink-muted` with a `success` check icon; "Couldn't save to disk" in `danger` with a "Try again" text button. The area is a polite live region (`aria-live="polite"`) so screen readers hear changes without being interrupted.
+- **Navigation tree:** Lives on the stationery sidebar. Each book is a section headed by its title and chapter count in `label-md` `ink-muted`, with its chapters as rows ("1 · Saltlight"). Below a hairline at the bottom sit the series pages: Characters, Locations, and Timeline, each with a leading icon. Rows are `32px` tall and follow the Hover and Active states. Keyboard (proposed): arrow keys move between rows, `Enter` opens.
+- **Top bar:** On the desk, above all three columns, with a hairline below: breadcrumb on the left; the chapter's word count (`label-md`, tabular), save status, and the context panel toggle on the right. No account, share, or notification controls.
+- **Save status:** Three states, all in `label-md`. "Saving…" in `ink-muted` with no icon; "Saved to disk" in `ink-muted` with a `success` circle-check icon; "Couldn't save to disk" in `danger` with a "Try again" text button. The area is a polite live region (`aria-live="polite"`) so screen readers hear changes without being interrupted.
 - **Empty state (proposed):** A short `title-md` line, one sentence of `body-md` in `ink-muted`, and the single primary action that fills the gap ("No chapters yet" → "New chapter"). No illustrations.
-- **Manuscript editor (proposed):** The `paper` sheet with `prose-title` for the chapter title and `prose-lg` for the body.
+- **Manuscript editor (proposed):** The `paper` sheet with a `label-md` book line ("Book I · Embergate") and `prose-title` chapter title above a hairline, then `prose-lg` for the body. An empty chapter shows "Begin writing here…" in `prose-lg` italic `ink-muted`.
   - *Character mentions:* body text color with a `1px` `terracotta` underline offset `3px` below the baseline. Never a chip or a background badge.
   - *Mention autocomplete:* typing `@` opens a menu (Menu & popover) under the caret listing matching characters.
   - *Mention hover card:* a popover with the character's name in `title-md` and the first lines of their biography in `prose-md`, shown on hover and on keyboard focus of the mention.
+- **Context panel:** The character under the cursor: a `label-md` caption, the name in `headline-md`, the role in `body-md` `ink-muted`, an icon button that opens the full character page, the biography in `prose-md`, key facts as label/value rows on a `paper` panel with hairlines between them, and "Mentioned in" cards (chapter, book, and the excerpt in `prose-md` `ink-muted`) that follow the Hover rule.
 - **Typography reference:** `typography-display`, `typography-body`, `typography-label`.
 
 ## Implementation notes
