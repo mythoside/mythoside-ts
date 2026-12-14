@@ -5,8 +5,16 @@ export {
   type ManuscriptChapter,
   ReadManuscript,
   SaveChapterContent,
-  WriteHref,
 } from "./Manuscript";
-export { GetSeries, ListRecentSeries, ReadSeriesOverview, SeriesHref, type SeriesOverviewData } from "./Series";
+export {
+  CharacterEntries,
+  CharacterFacts,
+  CharacterPage,
+  type CharacterPageData,
+  LocationEntries,
+  TimelineNotes,
+} from "./References";
+export { CharacterHref, ReferenceHref, SeriesHref, WriteHref } from "./Routes";
+export { GetSeries, ListRecentSeries, ReadSeriesOverview, type SeriesOverviewData } from "./Series";
 export type { CoreCharacter } from "./Types";
 export { CountWords } from "./Words";

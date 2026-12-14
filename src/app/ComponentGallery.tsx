@@ -31,7 +31,7 @@ const Specimens: readonly { Href: string; Label: string }[] = [
   { Href: "/Gallery/Locations", Label: "Locations" },
   { Href: "/Gallery/Locations/Empty", Label: "No locations" },
   { Href: "/Gallery/Timeline", Label: "Timeline" },
-  { Href: "/Gallery/Timeline/Empty", Label: "No dated notes" },
+  { Href: "/Gallery/Timeline/Empty", Label: "No timeline notes" },
 ];
 
 /** Every primitive in its states, until the app shell replaces this page. */

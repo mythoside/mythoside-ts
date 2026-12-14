@@ -5,11 +5,11 @@ import { Button, ButtonVariant, EmptyState, type SaveState } from "@/Components"
 import { Color, Layout, Radius, Shadow, Size, Spacing, TabularNumbers, TextStyle, TextStyles } from "@/Design/Tokens";
 import { CountLabel, ReferenceDesk } from "@/Shell";
 
-/** One dated note: something that happens at a point in the series' own calendar. */
+/** One timeline note: something that happens in the series, at a point in its own calendar when one is given. */
 export type TimelineNote = {
   Id: string;
-  /** The point in the series' calendar, in the writer's own words: "Year 412". */
-  When: string;
+  /** The point in the series' calendar, in the writer's own words: "Year 412". Left empty when undated. */
+  When?: string;
   /** A finer point within it: "Late Autumn". */
   Season?: string;
   Title: string;
@@ -81,7 +81,7 @@ function TimelineRow({ Note }: { Note: TimelineNote }) {
   );
 }
 
-/** The series timeline: dated notes down a single rule, in the series' own chronological order. */
+/** The series timeline: notes down a single rule, in the order they are given. */
 export function Timeline({
   SeriesTitle,
   Notes,
@@ -95,7 +95,7 @@ export function Timeline({
     <ReferenceDesk
       TopBar={{
         Breadcrumb: [{ Label: SeriesTitle, OnOpen: OnOpenSeries }, { Label: "Timeline" }],
-        Summary: CountLabel(Notes.length, "dated note", "dated notes"),
+        Summary: CountLabel(Notes.length, "note", "notes"),
         SaveState: State,
         OnRetrySave,
       }}
@@ -106,7 +106,7 @@ export function Timeline({
         <div style={{ display: "flex", flexDirection: "column", gap: Spacing.Xs }}>
           <h1 style={{ ...TextStyles[TextStyle.DisplayLg], color: Color.Ink, margin: 0 }}>Timeline</h1>
           <p style={{ ...TextStyles[TextStyle.BodyMd], color: Color.InkMuted, margin: 0 }}>
-            Dated notes across {SeriesTitle}, in the order they happen.
+            Timeline notes across {SeriesTitle}.
           </p>
         </div>
         {Notes.length > 0 && (
@@ -134,7 +134,7 @@ export function Timeline({
         </ol>
       ) : (
         <EmptyState
-          Title="No dated notes yet"
+          Title="No timeline notes yet"
           Description="Add what happens and when, so events across your books stay in order."
           ActionLabel="New note"
           OnAction={OnNewNote}

@@ -1,14 +1,13 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { type ReactNode, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { EmptyState, ListRow, RowCurrent, SaveState } from "@/Components";
 import {
+  CharacterFacts,
+  CharacterHref,
   type CoreCharacter,
   CountWords,
-  type Manuscript,
   type ManuscriptChapter,
-  ReadManuscript,
   SaveChapterContent,
   SeriesHref,
   WriteHref,
@@ -20,24 +19,22 @@ import {
   CharacterSummary,
   ManuscriptEditor,
   ManuscriptSheet,
-  NavigationSidebar,
   WordCountLabel,
   WritingDesk,
 } from "@/Shell";
+import { CenteredOnDesk, type SeriesContext, SeriesFrame, SeriesNavigation } from "../SeriesFrame";
 
 /** Typing pauses this long before the chapter is written to disk. */
 const SaveDelayMs = 600;
 
-type Loaded = { Dir: string; Data?: Manuscript; Failure?: string };
-
-function CenteredOnDesk({ children }: { children: ReactNode }) {
-  return (
-    <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: Color.Desk }}>{children}</div>
-  );
-}
-
 /** The characters the chapter's front matter lists, with the chosen one's sheet. */
-function ChapterCharacters({ Characters }: { Characters: readonly CoreCharacter[] }) {
+function ChapterCharacters({
+  Characters,
+  OnOpenPage,
+}: {
+  Characters: readonly CoreCharacter[];
+  OnOpenPage: (CharacterId: string) => void;
+}) {
   const [ChosenId, SetChosenId] = useState<string>();
   const Chosen = Characters.find((Character) => Character.id === ChosenId) ?? Characters[0];
 
@@ -56,8 +53,9 @@ function ChapterCharacters({ Characters }: { Characters: readonly CoreCharacter[
         Name={Chosen.name}
         Role={Chosen.role || undefined}
         Biography={Chosen.bio || undefined}
-        Facts={Object.entries(Chosen.attributes).map(([Label, Value]) => ({ Label, Value }))}
+        Facts={CharacterFacts(Chosen)}
         Mentions={[]}
+        OnOpenPage={() => OnOpenPage(Chosen.id)}
       />
       {Characters.length > 1 && (
         <div>
@@ -76,13 +74,7 @@ function ChapterCharacters({ Characters }: { Characters: readonly CoreCharacter[
   );
 }
 
-// The series folder and the chapter come in the query (?Dir=…&Chapter=…),
-// because a static export has no dynamic routes for paths unknown at build time.
-function WritePage() {
-  const Router = useRouter();
-  const Query = useSearchParams();
-  const Dir = Query.get("Dir") ?? "";
-  const [Loaded, SetLoaded] = useState<Loaded>();
+function Desk({ Dir, Data, Router, Query }: SeriesContext) {
   const [ChapterId, SetChapterId] = useState(Query.get("Chapter") ?? undefined);
   // Text typed in this visit, by chapter id; it wins over what was read from disk.
   const [Drafts, SetDrafts] = useState<Record<string, string>>({});
@@ -117,40 +109,11 @@ function WritePage() {
     }
   }, []);
 
-  useEffect(() => {
-    if (!Dir) return;
-    let IsCurrent = true;
-    ReadManuscript(Dir)
-      .then((Data) => IsCurrent && SetLoaded({ Dir, Data }))
-      .catch((Failure: unknown) => IsCurrent && SetLoaded({ Dir, Failure: String(Failure) }));
-    return () => {
-      IsCurrent = false;
-    };
-  }, [Dir]);
-
   // Whatever is still waiting is written when the writer leaves the desk.
   useEffect(() => () => void Flush(), [Flush]);
 
   const OpenSeries = () => Router.push(SeriesHref(Dir));
-  const Current = Loaded?.Dir === Dir ? Loaded : undefined;
-
-  if (!Dir || Current?.Failure !== undefined) {
-    return (
-      <CenteredOnDesk>
-        <EmptyState
-          Title="This series couldn't be opened"
-          Description={Current?.Failure ?? "No series folder was given."}
-          ActionLabel="Back to all series"
-          OnAction={() => Router.push("/")}
-        />
-      </CenteredOnDesk>
-    );
-  }
-
-  // Nothing is drawn while the folder is read, which takes a moment at most.
-  if (!Current?.Data) return <div style={{ minHeight: "100vh", background: Color.Desk }} />;
-
-  const { SeriesTitle, Books, Characters } = Current.Data;
+  const { SeriesTitle, Books, Characters } = Data;
   const Chapters = Books.flatMap((Book) => Book.Chapters.map((Chapter) => ({ Book, Chapter })));
   const Open = Chapters.find(({ Chapter }) => Chapter.Id === ChapterId) ?? Chapters[0];
 
@@ -200,15 +163,15 @@ function WritePage() {
         SaveState: Save,
         OnRetrySave: () => void Flush(),
       }}
-      Navigation={
-        <NavigationSidebar
-          Books={Books.map(({ Id, Title, Chapters: Entries }) => ({ Id, Title, Chapters: Entries }))}
-          CurrentChapterId={Chapter.Id}
-          OnOpenChapter={OpenChapter}
+      Navigation={<SeriesNavigation Dir={Dir} Data={Data} ChapterId={Chapter.Id} OnOpenChapter={OpenChapter} />}
+      PanelLabel="Character sheet"
+      Panel={
+        <ChapterCharacters
+          key={Chapter.Id}
+          Characters={ChapterCharacterList}
+          OnOpenPage={(Id) => Router.push(CharacterHref(Dir, Id))}
         />
       }
-      PanelLabel="Character sheet"
-      Panel={<ChapterCharacters key={Chapter.Id} Characters={ChapterCharacterList} />}
     >
       <ManuscriptSheet BookLabel={BookLabel(Book.Index, Book.Title)} Title={ChapterLabel(Chapter)}>
         <ManuscriptEditor
@@ -223,10 +186,7 @@ function WritePage() {
   );
 }
 
+// The writing desk for the series in ?Dir=, opened at ?Chapter= or at the first chapter.
 export default function Write() {
-  return (
-    <Suspense>
-      <WritePage />
-    </Suspense>
-  );
+  return <SeriesFrame>{(Context) => <Desk {...Context} />}</SeriesFrame>;
 }

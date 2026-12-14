@@ -11,6 +11,7 @@ type MentionCardProps = {
   /** Left out where the cards are already grouped by book. */
   Book?: string;
   /** The sentence the mention sits in. */
+  /** The sentence that names the entry; empty when the chapter only lists it. */
   Excerpt: string;
   /** The character page's cards get more room than the context panel's. */
   IsRoomy?: boolean;
@@ -56,7 +57,7 @@ export function MentionCard({
         </span>
         {Book && <span style={{ ...TextStyles[TextStyle.LabelMd], color: Color.InkMuted }}>{Book}</span>}
       </span>
-      <span style={{ ...TextStyles[TextStyle.ProseMd], color: Color.InkMuted }}>“{Excerpt}”</span>
+      {Excerpt && <span style={{ ...TextStyles[TextStyle.ProseMd], color: Color.InkMuted }}>“{Excerpt}”</span>}
     </button>
   );
 }
