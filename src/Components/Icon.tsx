@@ -6,8 +6,8 @@ import { Color, IconStroke, Size } from "@/Design/Tokens";
  * fetched at runtime. Add an icon by copying the children of its SVG from the
  * same release and adding a member below.
  *
- * Lucide is ISC licensed, and some of its icons (check, the chevrons, plus,
- * trash) come from Feather under MIT. Both notices are in LucideLicense.txt
+ * Lucide is ISC licensed, and some of its icons (check, the chevrons, clock,
+ * compass, external-link, plus, trash) come from Feather under MIT. Both notices are in LucideLicense.txt
  * next to this file and must stay with these shapes.
  */
 
@@ -16,12 +16,17 @@ export enum IconName {
   Check = "check",
   ChevronDown = "chevron-down",
   ChevronRight = "chevron-right",
+  CircleCheck = "circle-check",
+  Clock = "clock",
+  Compass = "compass",
   Ellipsis = "ellipsis",
+  ExternalLink = "external-link",
   FolderOpen = "folder-open",
   PanelRightClose = "panel-right-close",
   PanelRightOpen = "panel-right-open",
   Plus = "plus",
   Trash = "trash",
+  User = "user",
 }
 
 /** Lucide draws on a 24-unit grid; the stroke width is in grid units too. */
@@ -49,11 +54,36 @@ const Shapes: Readonly<Record<IconName, ReactNode>> = {
       <path d="m9 18 6-6-6-6" />
     </>
   ),
+  [IconName.CircleCheck]: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16 9-5.5 5.5L8 12" />
+    </>
+  ),
+  [IconName.Clock]: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </>
+  ),
+  [IconName.Compass]: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+    </>
+  ),
   [IconName.Ellipsis]: (
     <>
       <circle cx="12" cy="12" r="1" />
       <circle cx="19" cy="12" r="1" />
       <circle cx="5" cy="12" r="1" />
+    </>
+  ),
+  [IconName.ExternalLink]: (
+    <>
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
     </>
   ),
   [IconName.FolderOpen]: (
@@ -88,6 +118,12 @@ const Shapes: Readonly<Record<IconName, ReactNode>> = {
       <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
       <path d="M3 6h18" />
       <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+    </>
+  ),
+  [IconName.User]: (
+    <>
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
     </>
   ),
 };

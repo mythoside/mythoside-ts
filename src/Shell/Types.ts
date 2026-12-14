@@ -1,0 +1,59 @@
+/** A chapter as the navigation tree shows it. */
+export type ChapterEntry = {
+  Id: string;
+  Number: number;
+  Title: string;
+};
+
+/** A book and its chapters, in reading order. */
+export type BookEntry = {
+  Id: string;
+  Title: string;
+  Chapters: readonly ChapterEntry[];
+};
+
+/** The series-wide pages under the chapter list. */
+export enum ReferencePage {
+  Characters = "characters",
+  Locations = "locations",
+  Timeline = "timeline",
+}
+
+/** "1 · Saltlight", as the tree, the breadcrumb and the sheet title show a chapter. */
+export function ChapterLabel(Chapter: Pick<ChapterEntry, "Number" | "Title">): string {
+  return `${Chapter.Number} · ${Chapter.Title}`;
+}
+
+/** "1,840 words", with tabular numerals left to the caller. */
+export function WordCountLabel(Count: number): string {
+  return `${Count.toLocaleString("en-US")} ${Count === 1 ? "word" : "words"}`;
+}
+
+const Numerals: readonly [number, string][] = [
+  [1000, "M"],
+  [900, "CM"],
+  [500, "D"],
+  [400, "CD"],
+  [100, "C"],
+  [90, "XC"],
+  [50, "L"],
+  [40, "XL"],
+  [10, "X"],
+  [9, "IX"],
+  [5, "V"],
+  [4, "IV"],
+  [1, "I"],
+];
+
+/** "Book I · Embergate", from the book's zero-based position in the series. */
+export function BookLabel(Index: number, Title: string): string {
+  let Rest = Index + 1;
+  let Numeral = "";
+  for (const [Value, Letters] of Numerals) {
+    while (Rest >= Value) {
+      Numeral += Letters;
+      Rest -= Value;
+    }
+  }
+  return `Book ${Numeral} · ${Title}`;
+}

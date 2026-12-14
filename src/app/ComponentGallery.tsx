@@ -1,7 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { Button, ButtonVariant, Card, Dialog, Icon, IconButton, IconName, Input, ListRow, RowCurrent } from "@/Components";
+import {
+  Breadcrumb,
+  Button,
+  ButtonVariant,
+  Card,
+  Dialog,
+  Icon,
+  IconButton,
+  IconName,
+  Input,
+  ListRow,
+  RowCurrent,
+  SaveState,
+  SaveStatus,
+} from "@/Components";
 import { Surface, SurfaceProvider } from "@/Design/Surface";
 import { Color, Layout, Measure, Radius, Size, Spacing, TextStyle, TextStyles } from "@/Design/Tokens";
 
@@ -16,6 +31,24 @@ export function ComponentGallery() {
   return (
     <main style={{ display: "flex", flexDirection: "column", gap: Spacing.Xl, padding: Spacing.Xxl }}>
       <h1 style={{ ...TextStyles[TextStyle.DisplayLg], margin: 0 }}>Components</h1>
+      <Link href="/Gallery/WritingDesk" style={{ color: Color.TerracottaInk }}>
+        Writing desk specimen
+      </Link>
+
+      <section style={{ display: "flex", flexDirection: "column", gap: Spacing.Sm }}>
+        <Breadcrumb
+          Items={[
+            { Label: "The Ashfall Cycle", OnOpen: () => {} },
+            { Label: "Embergate", OnOpen: () => {} },
+            { Label: "1 · Saltlight" },
+          ]}
+        />
+        <span style={{ display: "flex", gap: Spacing.Lg }}>
+          <SaveStatus State={SaveState.Saving} />
+          <SaveStatus State={SaveState.Saved} />
+          <SaveStatus State={SaveState.Failed} OnRetry={() => {}} />
+        </span>
+      </section>
 
       <section style={{ display: "flex", gap: Spacing.Sm, alignItems: "center" }}>
         <Button Variant={ButtonVariant.Primary} Icon={<Icon Name={IconName.Plus} />} disabled={IsDisabled}>
