@@ -21,7 +21,8 @@ Use **PascalCase for every name we choose**: folders (`src/Design/Tokens/`), fil
 
 The only exceptions are names a tool, framework, or language fixes for us:
 
-- **`src/` and `src/app/`:** Next.js only looks for these lowercase folders.
+- **`src/`, `src/app/` and `public/`:** Next.js only looks for these lowercase folders.
+- **Third-party license files shipped with the fonts:** keep the upstream name (`OFL.txt`).
 - **Next.js route files and exports:** `page.tsx`, `layout.tsx`, `not-found.tsx` and the like, plus exports Next reads by name (`metadata`, `generateMetadata`, `generateStaticParams`, …).
 - **`index.ts` barrel files:** importing a folder (`@/Design/Tokens`) only resolves a lowercase `index.ts`.
 - **React hooks:** must start with `use` (`useSaveStatus`), or React's hook rules stop working.

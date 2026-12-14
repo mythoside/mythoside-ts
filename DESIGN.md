@@ -269,6 +269,7 @@ These keep the design consistent with the local-first desktop app; they are not 
 - **Tokens live in code as TypeScript enums** in `src/Design/Tokens/` (`Color`, `Spacing`, `Radius`, `Layout`, `Size`, `TextStyle` with `TextStyles`, `Shadow`, `Duration`, …), imported from `@/Design/Tokens`. Components use these, never raw values. Change a value here and there together.
 - **No CSS framework is assumed.** The prose measure is `max-width: 68ch`, not a framework class.
 - **Nothing is loaded from the network:** fonts and icons ship inside the app bundle.
+- **Where they live:** the font files are in `public/Fonts/` with their OFL licenses, registered by `src/Design/Fonts.ts`. Icons are the `Icon` component (`src/Components/Icon.tsx`), whose shapes are copied from Lucide 1.91.0; to add one, copy its SVG children from the same release.
 - **Window:** the desktop shell must open at `1440×900` with a minimum size of `1024×700` (see Layout). The current `src-tauri/tauri.conf.json` still has the scaffold's `800×600` and needs updating.
 
 ## Do's and Don'ts

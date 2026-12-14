@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Button, ButtonVariant, Card, Dialog, IconButton, Input, ListRow, RowCurrent } from "@/Components";
+import { Button, ButtonVariant, Card, Dialog, Icon, IconButton, IconName, Input, ListRow, RowCurrent } from "@/Components";
 import { Surface, SurfaceProvider } from "@/Design/Surface";
-import { Color, Layout, Radius, Spacing, TextStyle, TextStyles } from "@/Design/Tokens";
+import { Color, Layout, Measure, Radius, Size, Spacing, TextStyle, TextStyles } from "@/Design/Tokens";
 
-// shortcut: a stand-in glyph until Lucide icons are bundled; replace with a real icon.
-const PlaceholderIcon = <span aria-hidden="true">⋯</span>;
+const MoreIcon = <Icon Name={IconName.Ellipsis} />;
 
 /** Every primitive in its states, until the app shell replaces this page. */
 export function ComponentGallery() {
@@ -19,14 +18,32 @@ export function ComponentGallery() {
       <h1 style={{ ...TextStyles[TextStyle.DisplayLg], margin: 0 }}>Components</h1>
 
       <section style={{ display: "flex", gap: Spacing.Sm, alignItems: "center" }}>
-        <Button Variant={ButtonVariant.Primary} disabled={IsDisabled}>
+        <Button Variant={ButtonVariant.Primary} Icon={<Icon Name={IconName.Plus} />} disabled={IsDisabled}>
           New chapter
         </Button>
         <Button disabled={IsDisabled} onClick={() => SetIsDialogOpen(true)}>
           Delete chapter…
         </Button>
-        <IconButton Icon={PlaceholderIcon} aria-label="More actions" disabled={IsDisabled} />
+        <IconButton Icon={MoreIcon} aria-label="More actions" disabled={IsDisabled} />
         <Button onClick={() => SetIsDisabled((Value) => !Value)}>{IsDisabled ? "Enable" : "Disable"} buttons</Button>
+      </section>
+
+      <section style={{ display: "flex", gap: Spacing.Md, alignItems: "center", color: Color.InkMuted }}>
+        {Object.values(IconName).map((Name) => (
+          <Icon key={Name} Name={Name} Dimension={Size.IconMd} Label={Name} />
+        ))}
+        <span style={{ ...TextStyles[TextStyle.LabelMd], display: "inline-flex", gap: Spacing.Xs, alignItems: "center" }}>
+          <Icon Name={IconName.Check} Tint={Color.Success} />
+          Saved to disk
+        </span>
+      </section>
+
+      <section style={{ display: "flex", flexDirection: "column", gap: Spacing.Sm, maxWidth: Measure.Prose }}>
+        <h2 style={{ ...TextStyles[TextStyle.ProseTitle], margin: 0 }}>Chapter 1: The Harbour</h2>
+        <p style={{ ...TextStyles[TextStyle.ProseLg], margin: 0 }}>
+          The ferry left at dawn, and <em>nobody</em> on the quay looked back. Çağrı, Işıl and İpek carried the
+          last crates of salt down the gangway: 1,284 kilos, by the harbour master&apos;s count.
+        </p>
       </section>
 
       <section style={{ display: "flex", gap: Spacing.Lg, maxWidth: Layout.NavWidth * 2 }}>
@@ -37,7 +54,7 @@ export function ComponentGallery() {
       <SurfaceProvider Value={Surface.Stationery}>
         <section style={{ background: Color.Stationery, padding: Spacing.Sm, borderRadius: Radius.Lg, width: Layout.NavWidth }}>
           <ListRow Title="Chapter 1: The Harbour" Current={RowCurrent.Page} />
-          <ListRow Title="Chapter 2: Salt" Meta="2,340 words" Trailing={<IconButton Icon={PlaceholderIcon} aria-label="Chapter actions" />} />
+          <ListRow Title="Chapter 2: Salt" Meta="2,340 words" Trailing={<IconButton Icon={MoreIcon} aria-label="Chapter actions" />} />
           <ListRow Title="Chapter 3: Untitled chapter" OnOpen={() => undefined} />
         </section>
       </SurfaceProvider>
@@ -55,7 +72,7 @@ export function ComponentGallery() {
         Actions={
           <>
             <Button onClick={() => SetIsDialogOpen(false)}>Cancel</Button>
-            <Button Variant={ButtonVariant.Danger} onClick={() => SetIsDialogOpen(false)}>
+            <Button Variant={ButtonVariant.Danger} Icon={<Icon Name={IconName.Trash} />} onClick={() => SetIsDialogOpen(false)}>
               Delete chapter
             </Button>
           </>
