@@ -22,6 +22,9 @@ log = "0.4"
 tauri = { version = "2.13.1", features = [] }
 tauri-plugin-log = "2"
 tauri-plugin-dialog = "2"
+# The manuscript engine, linked in-process and called through `core_request`.
+# Pinned to a commit so a push to mythoside-core never changes this build.
+mythoside-core = { git = "https://github.com/mythoside/mythoside-core", rev = "b4a6b4464889a55b9a653d465de2ebc9e28b44a6" }
 
 # Standalone: never fold into a parent workspace (e.g. when checked out under another repo).
 [workspace]
