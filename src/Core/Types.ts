@@ -44,6 +44,14 @@ export type CoreCharacter = {
   bio: string;
 };
 
+export type CoreLocation = {
+  id: string;
+  seriesId: string;
+  name: string;
+  createdAt: string;
+  description: string;
+};
+
 export type CoreNote = {
   id: string;
   seriesId: string;
@@ -60,5 +68,5 @@ export type ListSeriesOutput = CoreWarnings & { series: { series: CoreSeries; pr
 export type ListBooksOutput = CoreWarnings & { books: { book: CoreBook; bookDir: string }[] };
 export type ListChaptersOutput = CoreWarnings & { chapters: { chapter: CoreChapter; chapterPath: string }[] };
 export type ListCharactersOutput = CoreWarnings & { characters: CoreCharacter[] };
-export type ListLocationsOutput = CoreWarnings & { locations: unknown[] };
+export type ListLocationsOutput = CoreWarnings & { locations: CoreLocation[] };
 export type ListNotesOutput = CoreWarnings & { notes: CoreNote[] };

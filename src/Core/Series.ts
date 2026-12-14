@@ -12,11 +12,6 @@ import type {
   ListSeriesOutput,
 } from "./Types";
 
-/** The app's page for one series, opened by its folder. */
-export function SeriesHref(ProjectDir: string): string {
-  return `/Series?Dir=${encodeURIComponent(ProjectDir)}`;
-}
-
 /** A recent series entry; its Id is the series folder, which is what the core opens it by. */
 export async function ListRecentSeries(): Promise<RecentSeriesEntry[]> {
   const Output = await CallCore<ListSeriesOutput>("list_series");

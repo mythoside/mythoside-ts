@@ -1,12 +1,15 @@
 import { CallCore } from "./Client";
-import type { CoreCharacter, ListBooksOutput, ListChaptersOutput, ListCharactersOutput } from "./Types";
+import type {
+  CoreCharacter,
+  CoreLocation,
+  CoreNote,
+  ListBooksOutput,
+  ListChaptersOutput,
+  ListCharactersOutput,
+  ListLocationsOutput,
+  ListNotesOutput,
+} from "./Types";
 import { GetSeries } from "./Series";
-
-/** The writing desk for a series, opened at one chapter or at the first. */
-export function WriteHref(ProjectDir: string, ChapterId?: string): string {
-  const Query = `Dir=${encodeURIComponent(ProjectDir)}`;
-  return ChapterId ? `/Write?${Query}&Chapter=${encodeURIComponent(ChapterId)}` : `/Write?${Query}`;
-}
 
 export type ManuscriptChapter = {
   Id: string;
@@ -32,15 +35,25 @@ export type Manuscript = {
   /** Books in reading order, each with its chapters in order. */
   Books: readonly ManuscriptBook[];
   Characters: readonly CoreCharacter[];
+  Locations: readonly CoreLocation[];
+  /** Lore and timeline notes, oldest first: the core keeps no story date or order for them. */
+  Notes: readonly CoreNote[];
 };
+
+/** The core lists files in directory order, which differs between systems; pages list entries by name. */
+function ByName<Entry>(Entries: readonly Entry[], Name: (Entry: Entry) => string): Entry[] {
+  return [...Entries].sort((A, B) => Name(A).localeCompare(Name(B)));
+}
 
 /** Every book and chapter of the series, with the text of each chapter. */
 export async function ReadManuscript(ProjectDir: string): Promise<Manuscript> {
   const Params = { projectDir: ProjectDir };
-  const [Series, BookList, CharacterList] = await Promise.all([
+  const [Series, BookList, CharacterList, LocationList, NoteList] = await Promise.all([
     GetSeries(ProjectDir),
     CallCore<ListBooksOutput>("list_books", Params),
     CallCore<ListCharactersOutput>("list_characters", Params),
+    CallCore<ListLocationsOutput>("list_locations", Params),
+    CallCore<ListNotesOutput>("list_notes", Params),
   ]);
 
   const Books = await Promise.all(
@@ -62,7 +75,14 @@ export async function ReadManuscript(ProjectDir: string): Promise<Manuscript> {
     }),
   );
 
-  return { SeriesTitle: Series.title, Books, Characters: CharacterList.characters };
+  return {
+    SeriesTitle: Series.title,
+    Books,
+    Characters: ByName(CharacterList.characters, (Character) => Character.name),
+    Locations: ByName(LocationList.locations, (Location) => Location.name),
+    // The core lists files in directory order, which differs between systems.
+    Notes: [...NoteList.notes].sort((A, B) => A.createdAt.localeCompare(B.createdAt) || A.title.localeCompare(B.title)),
+  };
 }
 
 /** Replaces the chapter's text in its file; the title and front matter stay as they are. */

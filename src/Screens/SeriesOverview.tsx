@@ -82,7 +82,7 @@ const References: readonly {
     Title: "Timeline",
     Summary: "Chronology of events and seasons across the books.",
     Icon: IconName.Clock,
-    Count: (Count) => CountLabel(Count, "dated note", "dated notes"),
+    Count: (Count) => CountLabel(Count, "note", "notes"),
   },
 ];
 
