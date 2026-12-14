@@ -1,10 +1,12 @@
+import { FontFaceRules } from "@/Design/Fonts";
 import { Color, Overlay, TextStyle, TextStyles } from "@/Design/Tokens";
 
 const Body = TextStyles[TextStyle.BodyMd];
 
-// The few rules inline styles cannot reach (pseudo-elements, media queries),
+// The few rules inline styles cannot reach (font faces, pseudo-elements, media queries),
 // written from the tokens so no raw value lives in a .css file.
 const Rules = `
+${FontFaceRules}
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; background: ${Color.Desk}; color: ${Color.Ink}; }
 body {

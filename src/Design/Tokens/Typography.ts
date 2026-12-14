@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
 
 /**
- * Font stacks from DESIGN.md › Typography. Inter and Newsreader must ship as
- * local font files (no CDN); until they are bundled, the fallbacks render.
+ * Font stacks from DESIGN.md › Typography. The first name in each stack is the
+ * bundled family that src/Design/Fonts.ts registers with @font-face; the rest
+ * only render if a font file fails to load.
  */
 export enum FontFamily {
   /** App chrome: navigation, labels, buttons, screen titles. */
