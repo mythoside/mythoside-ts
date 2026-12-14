@@ -1,6 +1,7 @@
 export { CharacterSummary, type CharacterMention } from "./CharacterSummary";
 export { ContextPanel } from "./ContextPanel";
 export { type CharacterFact, FactList } from "./FactList";
+export { ManuscriptEditor } from "./ManuscriptEditor";
 export { ManuscriptSheet, ProseParagraph } from "./ManuscriptSheet";
 export { MentionCard } from "./MentionCard";
 export { NavigationSidebar } from "./NavigationSidebar";

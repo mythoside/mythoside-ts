@@ -1,6 +1,7 @@
 import type { OverviewBook, RecentSeriesEntry } from "@/Screens";
-import { ReferencePage } from "@/Shell";
+import { ChapterLabel, ReferencePage } from "@/Shell";
 import { CallCore } from "./Client";
+import { CountWords } from "./Words";
 import type {
   CoreSeries,
   ListBooksOutput,
@@ -36,12 +37,9 @@ export type SeriesOverviewData = {
   Description?: string;
   Books: OverviewBook[];
   ReferenceCounts: Record<ReferencePage, number>;
+  /** Where "Continue writing" goes: the last chapter of the last book that has one. */
+  ContinueChapterId?: string;
 };
-
-function CountWords(Text: string): number {
-  const Trimmed = Text.trim();
-  return Trimmed === "" ? 0 : Trimmed.split(/\s+/).length;
-}
 
 /** Everything the series overview shows, read from the series folder. */
 export async function ReadSeriesOverview(ProjectDir: string): Promise<SeriesOverviewData> {
@@ -57,12 +55,15 @@ export async function ReadSeriesOverview(ProjectDir: string): Promise<SeriesOver
   const Books = await Promise.all(
     BookList.books.map(async ({ book: Book, bookDir: BookDir }): Promise<OverviewBook> => {
       const { chapters: Chapters } = await CallCore<ListChaptersOutput>("list_chapters", { bookDir: BookDir });
+      // The core keeps no edit times, so a book's newest chapter stands in for where the writer left off.
+      const Last = Chapters.at(-1)?.chapter;
       return {
         Id: Book.id,
         Title: Book.title,
         ChapterCount: Chapters.length,
         WordCount: Chapters.reduce((Sum, { chapter: Chapter }) => Sum + CountWords(Chapter.content), 0),
         Synopsis: Book.synopsis || undefined,
+        ResumeChapter: Last && { Id: Last.id, Label: ChapterLabel({ Number: Chapters.length, Title: Last.title }) },
       };
     }),
   );
@@ -71,6 +72,7 @@ export async function ReadSeriesOverview(ProjectDir: string): Promise<SeriesOver
     Title: Series.title,
     Description: Series.description || undefined,
     Books,
+    ContinueChapterId: Books.findLast((Book) => Book.ResumeChapter)?.ResumeChapter?.Id,
     ReferenceCounts: {
       [ReferencePage.Characters]: CharacterList.characters.length,
       [ReferencePage.Locations]: LocationList.locations.length,
