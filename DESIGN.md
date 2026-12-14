@@ -164,7 +164,7 @@ Designed for a `1440×900` desktop window (the default window size) with a minim
 
 The manuscript sheet is the text column (`68ch` of `prose-lg`) plus `48px` padding on each side, and the desk around it never shrinks below `720px`. When the window is too narrow to fit all three columns at that width (below about `1280px`), the right context panel collapses by default and opens from the panel toggle in the top bar, over the desk rather than squeezing the sheet.
 
-Other screens (Landing, Series overview, Characters, Locations, Timeline) center their stationery or paper sheets with generous surrounding desk space. Spacing follows a `4px` / `8px` grid.
+Other screens (Landing, Series overview, Characters, Locations, Timeline) center their stationery or paper sheets with generous surrounding desk space. The landing sheet is `512px` wide. Spacing follows a `4px` / `8px` grid.
 
 ```yaml
 layout:
@@ -175,6 +175,7 @@ layout:
   manuscript-measure: 68ch
   manuscript-min-desk-width: 720px
   context-panel-auto-collapse-below: 1280px
+  landing-sheet-width: 512px
 ```
 
 ```yaml
@@ -270,7 +271,7 @@ These keep the design consistent with the local-first desktop app; they are not 
 - **No CSS framework is assumed.** The prose measure is `max-width: 68ch`, not a framework class.
 - **Nothing is loaded from the network:** fonts and icons ship inside the app bundle.
 - **Where they live:** the font files are in `public/Fonts/` with their OFL licenses, registered by `src/Design/Fonts.ts`. Icons are the `Icon` component (`src/Components/Icon.tsx`), whose shapes are copied from Lucide 1.91.0; to add one, copy its SVG children from the same release.
-- **Window:** the desktop shell must open at `1440×900` with a minimum size of `1024×700` (see Layout). The current `src-tauri/tauri.conf.json` still has the scaffold's `800×600` and needs updating.
+- **Window:** the desktop shell opens at `1440×900` with a minimum size of `1024×700` (see Layout), set in `src-tauri/tauri.conf.json`.
 
 ## Do's and Don'ts
 

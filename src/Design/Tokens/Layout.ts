@@ -17,6 +17,9 @@ export enum Layout {
   /** The desk around the manuscript sheet never shrinks below this. */
   ManuscriptMinDeskWidth = 720,
 
+  /** Stationery sheet on the landing screen. */
+  LandingSheetWidth = 512,
+
   /** Dialog sheet width (proposed). */
   DialogWidth = 480,
 }
