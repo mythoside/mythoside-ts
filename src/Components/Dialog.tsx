@@ -27,7 +27,7 @@ export function Dialog({ IsOpen, OnClose, Title, Actions, children }: DialogProp
     if (!Element || !IsOpen) return;
     // Not every engine returns focus to the trigger on close, so do it here.
     const Trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    Element.showModal();
+    if (!Element.open) Element.showModal();
     return () => {
       Element.close();
       Trigger?.focus();
@@ -44,8 +44,12 @@ export function Dialog({ IsOpen, OnClose, Title, Actions, children }: DialogProp
         OnClose();
       }}
       // Chromium may close on a repeated Esc despite preventDefault; keep IsOpen in step.
-      onClose={() => {
-        if (IsOpen) OnClose();
+      // The close event arrives a task after close(), so it can belong to an earlier
+      // close: React's Strict Mode (on in `next dev`) runs the effect above, its
+      // cleanup and the effect again, and the cleanup's close event then lands on a
+      // dialog that is open again. Only a dialog that is still closed reports it.
+      onClose={(Event) => {
+        if (IsOpen && !Event.currentTarget.open) OnClose();
       }}
       style={{
         width: Layout.DialogWidth,
