@@ -2,14 +2,11 @@
 
 import { Breadcrumb, type BreadcrumbItem, Icon, IconButton, IconName, SaveState, SaveStatus } from "@/Components";
 import { Color, Size, Spacing, TabularNumbers, TextStyle, TextStyles } from "@/Design/Tokens";
-import { TotalWordCountLabel, WordCountLabel } from "./Types";
 
 export type TopBarProps = {
   Breadcrumb: readonly BreadcrumbItem[];
-  /** Words in the open chapter, or in the whole series with IsSeriesTotal. */
-  WordCount?: number;
-  /** Labels the count as the series total ("11,200 total words"). */
-  IsSeriesTotal?: boolean;
+  /** What the screen counts: "1,840 words", "11,200 total words", "6 entries". */
+  Summary?: string;
   SaveState: SaveState;
   OnRetrySave?: () => void;
 };
@@ -23,13 +20,12 @@ export type PanelToggle = {
 };
 
 /**
- * DESIGN.md › Components › Top bar: breadcrumb left; word count, save status
+ * DESIGN.md › Components › Top bar: breadcrumb left; a count, save status
  * and, on screens with a context panel, its toggle right.
  */
 export function TopBar({
   Breadcrumb: Items,
-  WordCount,
-  IsSeriesTotal = false,
+  Summary,
   SaveState: State,
   OnRetrySave,
   Panel,
@@ -48,10 +44,8 @@ export function TopBar({
     >
       <Breadcrumb Items={Items} />
       <div style={{ display: "flex", alignItems: "center", gap: Spacing.Lg }}>
-        {WordCount !== undefined && (
-          <span style={{ ...TextStyles[TextStyle.LabelMd], ...TabularNumbers, color: Color.InkMuted }}>
-            {IsSeriesTotal ? TotalWordCountLabel(WordCount) : WordCountLabel(WordCount)}
-          </span>
+        {Summary && (
+          <span style={{ ...TextStyles[TextStyle.LabelMd], ...TabularNumbers, color: Color.InkMuted }}>{Summary}</span>
         )}
         <SaveStatus State={State} OnRetry={OnRetrySave} />
         {Panel && (

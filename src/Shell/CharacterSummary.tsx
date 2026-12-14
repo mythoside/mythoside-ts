@@ -1,17 +1,12 @@
 "use client";
 
 import { Icon, IconButton, IconName } from "@/Components";
-import { FocusRing, StateTransition } from "@/Design/Interaction";
-import { HoverColorOn, Surface } from "@/Design/Surface";
-import { Color, FontWeight, Radius, Size, Spacing, TabularNumbers, TextStyle, TextStyles } from "@/Design/Tokens";
-import { useInteraction } from "@/Hooks/useInteraction";
+import { Surface } from "@/Design/Surface";
+import { Color, Spacing, TextStyle, TextStyles } from "@/Design/Tokens";
+import { type CharacterFact, FactList } from "./FactList";
+import { MentionCard } from "./MentionCard";
 
-export type CharacterFact = {
-  Label: string;
-  Value: string;
-  /** Ages, years and other numbers line up with tabular numerals. */
-  IsNumeric?: boolean;
-};
+export type { CharacterFact } from "./FactList";
 
 export type CharacterMention = {
   Id: string;
@@ -33,40 +28,6 @@ type CharacterSummaryProps = {
 };
 
 const Muted = { ...TextStyles[TextStyle.LabelMd], color: Color.InkMuted };
-
-function MentionCard({ Mention, OnOpen }: { Mention: CharacterMention; OnOpen?: () => void }) {
-  const { IsHovered, IsFocusVisible, Handlers } = useInteraction();
-
-  return (
-    <button
-      type="button"
-      {...Handlers}
-      onClick={OnOpen}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: Spacing.Xs,
-        width: "100%",
-        padding: Spacing.Md,
-        textAlign: "left",
-        background: IsHovered ? HoverColorOn(Surface.Paper) : Color.Paper,
-        border: `${Size.BorderWidth}px solid ${Color.Border}`,
-        borderRadius: Radius.Lg,
-        cursor: "pointer",
-        transition: StateTransition("background-color"),
-        ...FocusRing(IsFocusVisible),
-      }}
-    >
-      <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: Spacing.Sm }}>
-        <span style={{ ...TextStyles[TextStyle.BodyMd], fontWeight: FontWeight.Medium, color: Color.Ink }}>
-          {Mention.Chapter}
-        </span>
-        <span style={Muted}>{Mention.Book}</span>
-      </span>
-      <span style={{ ...TextStyles[TextStyle.ProseMd], color: Color.InkMuted }}>“{Mention.Excerpt}”</span>
-    </button>
-  );
-}
 
 /** The character under the cursor, shown in the context panel. */
 export function CharacterSummary({
@@ -97,44 +58,7 @@ export function CharacterSummary({
 
       {Biography && <p style={{ ...TextStyles[TextStyle.ProseMd], margin: 0, color: Color.Ink }}>{Biography}</p>}
 
-      {Facts.length > 0 && (
-        <dl
-          style={{
-            margin: 0,
-            padding: `${Spacing.Xs}px ${Spacing.Md}px`,
-            background: Color.Paper,
-            border: `${Size.BorderWidth}px solid ${Color.Border}`,
-            borderRadius: Radius.Lg,
-          }}
-        >
-          {Facts.map((Fact, Index) => (
-            <div
-              key={Fact.Label}
-              style={{
-                display: "flex",
-                alignItems: "baseline",
-                justifyContent: "space-between",
-                gap: Spacing.Md,
-                padding: `${Spacing.Sm}px 0`,
-                borderTop: Index === 0 ? "none" : `${Size.BorderWidth}px solid ${Color.Border}`,
-              }}
-            >
-              <dt style={Muted}>{Fact.Label}</dt>
-              <dd
-                style={{
-                  ...TextStyles[TextStyle.BodyMd],
-                  ...(Fact.IsNumeric ? TabularNumbers : {}),
-                  margin: 0,
-                  color: Color.Ink,
-                  textAlign: "right",
-                }}
-              >
-                {Fact.Value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      {Facts.length > 0 && <FactList Facts={Facts} Fill={Surface.Paper} />}
 
       {Mentions.length > 0 && (
         <div style={{ display: "flex", flexDirection: "column", gap: Spacing.Sm }}>
@@ -142,7 +66,9 @@ export function CharacterSummary({
           {Mentions.map((Mention) => (
             <MentionCard
               key={Mention.Id}
-              Mention={Mention}
+              Chapter={Mention.Chapter}
+              Book={Mention.Book}
+              Excerpt={Mention.Excerpt}
               OnOpen={OnOpenMention && (() => OnOpenMention(Mention.Id))}
             />
           ))}
