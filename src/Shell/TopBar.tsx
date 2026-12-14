@@ -2,17 +2,19 @@
 
 import { Breadcrumb, type BreadcrumbItem, Icon, IconButton, IconName, SaveState, SaveStatus } from "@/Components";
 import { Color, Size, Spacing, TabularNumbers, TextStyle, TextStyles } from "@/Design/Tokens";
-import { WordCountLabel } from "./Types";
+import { TotalWordCountLabel, WordCountLabel } from "./Types";
 
 export type TopBarProps = {
   Breadcrumb: readonly BreadcrumbItem[];
-  /** Words in the open chapter; left out when no chapter is open. */
+  /** Words in the open chapter, or in the whole series with IsSeriesTotal. */
   WordCount?: number;
+  /** Labels the count as the series total ("11,200 total words"). */
+  IsSeriesTotal?: boolean;
   SaveState: SaveState;
   OnRetrySave?: () => void;
 };
 
-type PanelToggle = {
+export type PanelToggle = {
   /** What the context panel holds, for the toggle's label ("character sheet"). */
   PanelLabel: string;
   PanelId: string;
@@ -20,17 +22,18 @@ type PanelToggle = {
   OnTogglePanel: () => void;
 };
 
-/** DESIGN.md › Components › Top bar: breadcrumb left, save status and panel toggle right. */
+/**
+ * DESIGN.md › Components › Top bar: breadcrumb left; word count, save status
+ * and, on screens with a context panel, its toggle right.
+ */
 export function TopBar({
   Breadcrumb: Items,
   WordCount,
+  IsSeriesTotal = false,
   SaveState: State,
   OnRetrySave,
-  PanelLabel,
-  PanelId,
-  IsPanelOpen,
-  OnTogglePanel,
-}: TopBarProps & PanelToggle) {
+  Panel,
+}: TopBarProps & { Panel?: PanelToggle }) {
   return (
     <header
       style={{
@@ -47,17 +50,19 @@ export function TopBar({
       <div style={{ display: "flex", alignItems: "center", gap: Spacing.Lg }}>
         {WordCount !== undefined && (
           <span style={{ ...TextStyles[TextStyle.LabelMd], ...TabularNumbers, color: Color.InkMuted }}>
-            {WordCountLabel(WordCount)}
+            {IsSeriesTotal ? TotalWordCountLabel(WordCount) : WordCountLabel(WordCount)}
           </span>
         )}
         <SaveStatus State={State} OnRetry={OnRetrySave} />
-        <IconButton
-          Icon={<Icon Name={IsPanelOpen ? IconName.PanelRightClose : IconName.PanelRightOpen} />}
-          aria-label={`${IsPanelOpen ? "Collapse" : "Open"} ${PanelLabel}`}
-          aria-expanded={IsPanelOpen}
-          aria-controls={PanelId}
-          onClick={OnTogglePanel}
-        />
+        {Panel && (
+          <IconButton
+            Icon={<Icon Name={Panel.IsPanelOpen ? IconName.PanelRightClose : IconName.PanelRightOpen} />}
+            aria-label={`${Panel.IsPanelOpen ? "Collapse" : "Open"} ${Panel.PanelLabel}`}
+            aria-expanded={Panel.IsPanelOpen}
+            aria-controls={Panel.PanelId}
+            onClick={Panel.OnTogglePanel}
+          />
+        )}
       </div>
     </header>
   );

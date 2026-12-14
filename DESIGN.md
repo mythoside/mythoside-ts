@@ -164,7 +164,7 @@ Designed for a `1440×900` desktop window (the default window size) with a minim
 
 The manuscript sheet is the text column (`68ch` of `prose-lg`) plus `48px` padding on each side, and the desk around it never shrinks below `720px`. When the window is too narrow to fit all three columns at that width (below about `1280px`), the right context panel collapses by default and opens from the panel toggle in the top bar, over the desk rather than squeezing the sheet.
 
-Other screens (Landing, Series overview, Characters, Locations, Timeline) center their stationery or paper sheets with generous surrounding desk space. The landing sheet is `512px` wide. Spacing follows a `4px` / `8px` grid.
+Other screens (Landing, Series overview, Characters, Locations, Timeline) center their stationery or paper sheets with generous surrounding desk space. The landing sheet is `512px` wide. The series overview is a `1024px` column (padding included) with the series title and description held to `672px`. The sentence under an empty state's heading stays within `448px`. Spacing follows a `4px` / `8px` grid.
 
 ```yaml
 layout:
@@ -176,6 +176,9 @@ layout:
   manuscript-min-desk-width: 720px
   context-panel-auto-collapse-below: 1280px
   landing-sheet-width: 512px
+  series-overview-width: 1024px
+  series-intro-width: 672px
+  empty-state-text-width: 448px
 ```
 
 ```yaml
@@ -238,7 +241,7 @@ motion:
 
 The HTML sticker sheets from the design tool (`components/*.html` in the Stitch export, not checked into this repo) are **visual reference only**, not production code.
 
-Breadcrumb, Button, Card, List, and Typography come from the Stitch export's sticker sheets; Top bar, Navigation tree, Save status, and Context panel come from its screens. Every other entry below is marked **(proposed)**: it is not in the export and was written to fill a gap, so it can change once it is designed or built.
+Breadcrumb, Button, Card, List, and Typography come from the Stitch export's sticker sheets; Top bar, Navigation tree, Save status, Context panel, Empty state, and Series overview come from its screens. Every other entry below is marked **(proposed)**: it is not in the export and was written to fill a gap, so it can change once it is designed or built.
 
 - **Breadcrumb:** `body-md` in `ink-muted`, `/` or chevron separators, the current page in `ink`. Each ancestor is a link with a focus ring. Variants: `breadcrumb-standard`, `breadcrumb-with-icon`.
 - **Button:**
@@ -247,16 +250,17 @@ Breadcrumb, Button, Card, List, and Typography come from the Stitch export's sti
   - *Danger:* `danger` fill with an `on-danger` label. It appears only inside a confirmation dialog, always with an explicit verb ("Delete chapter") and a trash icon, and it takes the place of the primary button there: a dialog never shows terracotta and danger fills side by side.
   - *Icon:* `ink-muted` icon, `32px` square hit area, and an accessible label (`aria-label`) plus a tooltip.
   - Height `32px`, radius `8px`. Variants: `button-primary`, `button-secondary`, `button-danger`, `button-icon`, `button-with-icon`.
-- **Card:** `12px` radius, `border` hairline; `stationery` on the desk, `paper` when elevated. Interactive cards follow the Hover rule. Variants: `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`.
+- **Card:** `12px` radius, `border` hairline; `stationery` on the desk, `paper` when elevated. Interactive cards follow the Hover rule. Variants: `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`. A `card-action` card is not itself clickable: its action is a `label-md` text link in a footer above a hairline, underlined on hover.
 - **List:** `8px` rows; a two-line row puts metadata in `ink-muted`; trailing actions show on hover and on focus within the row, never only on hover. Rows follow the Hover, Active, and Selected states. Variants: `list-single`, `list-two-line`, `list-leading-icon`, `list-trailing-action`, `list-interactive`, `list-interactive-2`.
 - **Input & textarea (proposed):** `paper` fill, `1px` `border-control` border, `8px` radius, `36px` height for single-line inputs, `body-md` text, and a placeholder in `ink-muted`. The label sits above the field in `label-md`; placeholders never replace labels. Error state as in States.
 - **Dialog (proposed):** A `480px` wide `paper` sheet with a `12px` radius, a hairline border, and the soft shadow, over the desk dimmed with `rgba(42, 39, 36, 0.24)` (a flat tint, no blur). Title in `headline-md`, actions bottom-right, secondary before primary, one primary (or one danger) action. Focus moves into the dialog on open, stays trapped while open, and returns to the trigger on close; `Esc` closes it.
 - **Menu & popover (proposed):** `paper`, `8px` radius, hairline border, soft shadow, `8px` padding; items follow the list Hover rule. Fully keyboard operable (arrow keys, `Enter`, `Esc`).
 - **Tooltip (proposed):** `ink` background with `paper` text (14.9:1), `label-md`, `6px` radius. Shown on hover and focus after a short delay; never holds information that is not available elsewhere.
 - **Navigation tree:** Lives on the stationery sidebar. Each book is a section headed by its title and chapter count in `label-md` `ink-muted`, with its chapters as rows ("1 · Saltlight"). Below a hairline at the bottom sit the series pages: Characters, Locations, and Timeline, each with a leading icon. Rows are `32px` tall and follow the Hover and Active states. Keyboard (proposed): arrow keys move between rows, `Enter` opens.
-- **Top bar:** On the desk, above all three columns, with a hairline below: breadcrumb on the left; the chapter's word count (`label-md`, tabular), save status, and the context panel toggle on the right. No account, share, or notification controls.
+- **Top bar:** On the desk, above all three columns, with a hairline below: breadcrumb on the left; the chapter's word count (`label-md`, tabular), save status, and the context panel toggle on the right. Screens without a context panel leave the toggle out, and the series overview shows the series total ("11,200 total words"). No account, share, or notification controls.
 - **Save status:** Three states, all in `label-md`. "Saving…" in `ink-muted` with no icon; "Saved to disk" in `ink-muted` with a `success` circle-check icon; "Couldn't save to disk" in `danger` with a "Try again" text button. The area is a polite live region (`aria-live="polite"`) so screen readers hear changes without being interrupted.
-- **Empty state (proposed):** A short `title-md` line, one sentence of `body-md` in `ink-muted`, and the single primary action that fills the gap ("No chapters yet" → "New chapter"). No illustrations.
+- **Empty state:** A centered `paper` sheet (hairline, soft shadow, `64px` padding) with a `headline-md` line, one sentence of `prose-md` in `ink-muted` within `448px`, and the single primary action that fills the gap ("No books yet" → "Add the first book"). No illustrations.
+- **Series overview:** The series title in `display-lg` with its description in `prose-md` `ink-muted` and a primary "Continue writing" button; "Books in reading order" as two columns of `card-action` stationery cards ("Book I · Embergate" in `title-md`, chapter and word counts, a `body-md` synopsis, and a footer with the last edit and a link to the chapter where the writer left off), with a secondary "New book" button; then "Series reference" as three elevated `card-interactive` cards (icon, entry count, title, one line on what the page holds). A series with no books shows only the title and the Empty state.
 - **Manuscript editor (proposed):** The `paper` sheet with a `label-md` book line ("Book I · Embergate") and `prose-title` chapter title above a hairline, then `prose-lg` for the body. An empty chapter shows "Begin writing here…" in `prose-lg` italic `ink-muted`.
   - *Character mentions:* body text color with a `1px` `terracotta` underline offset `3px` below the baseline. Never a chip or a background badge.
   - *Mention autocomplete:* typing `@` opens a menu (Menu & popover) under the caret listing matching characters.

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { FocusRing, StateTransition } from "@/Design/Interaction";
 import { Color, FontWeight, Radius, Spacing, TextStyle, TextStyles } from "@/Design/Tokens";
 import { useInteraction } from "@/Hooks/useInteraction";
@@ -8,6 +9,8 @@ export type BreadcrumbItem = {
   Label: string;
   /** Opens this ancestor. The last item is the current page and is not a link. */
   OnOpen?: () => void;
+  /** Leading icon on an ancestor (breadcrumb-with-icon). */
+  Icon?: ReactNode;
 };
 
 function Ancestor({ Item }: { Item: BreadcrumbItem }) {
@@ -19,6 +22,9 @@ function Ancestor({ Item }: { Item: BreadcrumbItem }) {
       {...Handlers}
       onClick={Item.OnOpen}
       style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: Spacing.Xs,
         padding: 0,
         background: "transparent",
         border: "none",
@@ -29,12 +35,13 @@ function Ancestor({ Item }: { Item: BreadcrumbItem }) {
         ...FocusRing(IsFocusVisible),
       }}
     >
+      {Item.Icon}
       {Item.Label}
     </button>
   );
 }
 
-/** DESIGN.md › Components › Breadcrumb (breadcrumb-standard). */
+/** DESIGN.md › Components › Breadcrumb (breadcrumb-standard, or breadcrumb-with-icon when an item has an icon). */
 export function Breadcrumb({ Items }: { Items: readonly BreadcrumbItem[] }) {
   return (
     <nav aria-label="Breadcrumb">

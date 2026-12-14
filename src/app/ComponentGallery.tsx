@@ -22,6 +22,12 @@ import { Color, Layout, Measure, Radius, Size, Spacing, TextStyle, TextStyles } 
 
 const MoreIcon = <Icon Name={IconName.Ellipsis} />;
 
+const Specimens: readonly { Href: string; Label: string }[] = [
+  { Href: "/Gallery/WritingDesk", Label: "Writing desk" },
+  { Href: "/Gallery/SeriesOverview", Label: "Series overview" },
+  { Href: "/Gallery/SeriesOverview/Empty", Label: "Empty series" },
+];
+
 /** Every primitive in its states, until the app shell replaces this page. */
 export function ComponentGallery() {
   const [IsDialogOpen, SetIsDialogOpen] = useState(false);
@@ -31,9 +37,13 @@ export function ComponentGallery() {
   return (
     <main style={{ display: "flex", flexDirection: "column", gap: Spacing.Xl, padding: Spacing.Xxl }}>
       <h1 style={{ ...TextStyles[TextStyle.DisplayLg], margin: 0 }}>Components</h1>
-      <Link href="/Gallery/WritingDesk" style={{ color: Color.TerracottaInk }}>
-        Writing desk specimen
-      </Link>
+      <nav aria-label="Screen specimens" style={{ display: "flex", gap: Spacing.Lg }}>
+        {Specimens.map((Specimen) => (
+          <Link key={Specimen.Href} href={Specimen.Href} style={{ color: Color.TerracottaInk }}>
+            {Specimen.Label}
+          </Link>
+        ))}
+      </nav>
 
       <section style={{ display: "flex", flexDirection: "column", gap: Spacing.Sm }}>
         <Breadcrumb

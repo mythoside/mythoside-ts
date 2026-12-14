@@ -20,6 +20,13 @@ export enum Layout {
   /** Stationery sheet on the landing screen. */
   LandingSheetWidth = 512,
 
+  /** Content column of the series overview, padding included. */
+  SeriesOverviewWidth = 1024,
+  /** Series title and description above the book cards. */
+  SeriesIntroWidth = 672,
+  /** Sentence under an empty state's heading. */
+  EmptyStateTextWidth = 448,
+
   /** Dialog sheet width (proposed). */
   DialogWidth = 480,
 }

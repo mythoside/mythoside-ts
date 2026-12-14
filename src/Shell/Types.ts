@@ -29,6 +29,16 @@ export function WordCountLabel(Count: number): string {
   return `${Count.toLocaleString("en-US")} ${Count === 1 ? "word" : "words"}`;
 }
 
+/** "11,200 total words", for counts across a whole series. */
+export function TotalWordCountLabel(Count: number): string {
+  return `${Count.toLocaleString("en-US")} total ${Count === 1 ? "word" : "words"}`;
+}
+
+/** "4 chapters", "1 place": a count and its noun, singular for one. */
+export function CountLabel(Count: number, Singular: string, Plural: string): string {
+  return `${Count.toLocaleString("en-US")} ${Count === 1 ? Singular : Plural}`;
+}
+
 const Numerals: readonly [number, string][] = [
   [1000, "M"],
   [900, "CM"],

@@ -35,10 +35,12 @@ export function WritingDesk({ TopBar: Bar, Navigation, Panel, PanelLabel, childr
     <div style={{ display: "flex", flexDirection: "column", height: "100vh", background: Color.Desk }}>
       <TopBar
         {...Bar}
-        PanelLabel={PanelLabel.toLowerCase()}
-        PanelId={PanelId}
-        IsPanelOpen={IsPanelOpen}
-        OnTogglePanel={() => SetPanelChoice(!IsPanelOpen)}
+        Panel={{
+          PanelLabel: PanelLabel.toLowerCase(),
+          PanelId,
+          IsPanelOpen,
+          OnTogglePanel: () => SetPanelChoice(!IsPanelOpen),
+        }}
       />
       <div style={{ position: "relative", flex: 1, minHeight: 0, display: "flex", alignItems: "stretch" }}>
         {Navigation}
