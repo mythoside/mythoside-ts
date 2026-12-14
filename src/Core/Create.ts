@@ -13,7 +13,7 @@ import type {
 // wrote. The core names the file after the title, so callers send it trimmed
 // and never empty.
 
-/** A new series folder under Documents/MythosIDE; returns the folder. */
+/** A new series folder under Documents/mythoside; returns the folder. */
 export async function CreateSeries(Title: string): Promise<string> {
   const Output = await CallCore<CreateSeriesOutput>("create_series", { title: Title });
   return Output.projectDir;
