@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { Color, Layout, Measure, Radius, Shadow, Size, Spacing, TextStyle, TextStyles } from "@/Design/Tokens";
 
+/** What an empty chapter shows where its text will go (DESIGN.md › Manuscript editor). */
+export const EmptyChapterPrompt = "Begin writing here…";
+
 type ManuscriptSheetProps = {
   /** Small line above the title, for example "Book I · Embergate". */
   BookLabel: string;
@@ -49,7 +52,7 @@ export function ManuscriptSheet({ BookLabel, Title, children }: ManuscriptSheetP
 
       {IsEmpty ? (
         <p style={{ margin: 0, padding: `${Spacing.Md}px 0`, color: Color.InkMuted, fontStyle: "italic" }}>
-          Begin writing here…
+          {EmptyChapterPrompt}
         </p>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: Spacing.Lg }}>{children}</div>

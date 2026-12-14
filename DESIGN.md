@@ -271,6 +271,7 @@ Breadcrumb, Button, Card, List, and Typography come from the Stitch export's sti
   - *Character mentions:* body text color with a `1px` `terracotta` underline offset `3px` below the baseline. Never a chip or a background badge.
   - *Mention autocomplete:* typing `@` opens a menu (Menu & popover) under the caret listing matching characters.
   - *Mention hover card:* a popover with the character's name in `title-md` and the first lines of their biography in `prose-md`, shown on hover and on keyboard focus of the mention.
+  - *Built so far:* the chapter's text is a plain text area that grows with the text and inherits `prose-lg`, saved to the chapter file after a short pause in typing, on leaving the field and on switching chapters. Mentions, autocomplete and the hover card are not built yet.
 - **Context panel:** The character under the cursor: a `label-md` caption, the name in `headline-md`, the role in `body-md` `ink-muted`, an icon button that opens the full character page, the biography in `prose-md`, key facts as label/value rows on a `paper` panel with hairlines between them, and "Mentioned in" cards (chapter, book, and the excerpt in `prose-md` `ink-muted`) that follow the Hover rule.
 - **Typography reference:** `typography-display`, `typography-body`, `typography-label`.
 

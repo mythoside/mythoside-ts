@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { EmptyState, SaveState } from "@/Components";
-import { ReadSeriesOverview, type SeriesOverviewData } from "@/Core";
+import { ReadSeriesOverview, type SeriesOverviewData, WriteHref } from "@/Core";
 import { Color } from "@/Design/Tokens";
 import { SeriesOverview } from "@/Screens";
 
@@ -54,6 +54,8 @@ function SeriesPage() {
       ReferenceCounts={Current.Data.ReferenceCounts}
       SaveState={SaveState.Saved}
       OnOpenAllSeries={OpenAllSeries}
+      OnContinueWriting={() => Router.push(WriteHref(Dir, Current.Data?.ContinueChapterId))}
+      OnOpenChapter={(_BookId, ChapterId) => Router.push(WriteHref(Dir, ChapterId))}
     />
   );
 }

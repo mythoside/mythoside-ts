@@ -33,6 +33,17 @@ export type CoreChapter = {
   content: string;
 };
 
+export type CoreCharacter = {
+  id: string;
+  seriesId: string;
+  name: string;
+  role: string;
+  /** Free-form facts, such as "Age" → "29". */
+  attributes: Record<string, string>;
+  createdAt: string;
+  bio: string;
+};
+
 export type CoreNote = {
   id: string;
   seriesId: string;
@@ -48,6 +59,6 @@ export type CoreWarnings = { warnings: string[] };
 export type ListSeriesOutput = CoreWarnings & { series: { series: CoreSeries; projectDir: string }[] };
 export type ListBooksOutput = CoreWarnings & { books: { book: CoreBook; bookDir: string }[] };
 export type ListChaptersOutput = CoreWarnings & { chapters: { chapter: CoreChapter; chapterPath: string }[] };
-export type ListCharactersOutput = CoreWarnings & { characters: unknown[] };
+export type ListCharactersOutput = CoreWarnings & { characters: CoreCharacter[] };
 export type ListLocationsOutput = CoreWarnings & { locations: unknown[] };
 export type ListNotesOutput = CoreWarnings & { notes: CoreNote[] };

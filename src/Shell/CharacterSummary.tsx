@@ -18,6 +18,8 @@ export type CharacterMention = {
 };
 
 type CharacterSummaryProps = {
+  /** Line above the name; by default "Character under cursor". */
+  Caption?: string;
   Name: string;
   Role?: string;
   Biography?: string;
@@ -31,6 +33,7 @@ const Muted = { ...TextStyles[TextStyle.LabelMd], color: Color.InkMuted };
 
 /** The character under the cursor, shown in the context panel. */
 export function CharacterSummary({
+  Caption = "Character under cursor",
   Name,
   Role,
   Biography,
@@ -43,7 +46,7 @@ export function CharacterSummary({
     <>
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: Spacing.Sm }}>
         <div style={{ display: "flex", flexDirection: "column", gap: Spacing.Xs }}>
-          <span style={Muted}>Character under cursor</span>
+          <span style={Muted}>{Caption}</span>
           <h2 style={{ ...TextStyles[TextStyle.HeadlineMd], margin: 0, color: Color.Ink }}>{Name}</h2>
           {Role && <p style={{ ...TextStyles[TextStyle.BodyMd], margin: 0, color: Color.InkMuted }}>{Role}</p>}
         </div>
