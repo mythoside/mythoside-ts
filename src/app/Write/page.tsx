@@ -22,7 +22,7 @@ import {
   WordCountLabel,
   WritingDesk,
 } from "@/Shell";
-import { CenteredOnDesk, type SeriesContext, SeriesFrame } from "../SeriesFrame";
+import { CenteredOnDesk, type SeriesContext, SeriesFrame, SeriesNavigation } from "../SeriesFrame";
 
 /** Typing pauses this long before the chapter is written to disk. */
 const SaveDelayMs = 600;
@@ -74,7 +74,7 @@ function ChapterCharacters({
   );
 }
 
-function Desk({ Dir, Data, Router, Query, Navigation }: SeriesContext) {
+function Desk({ Dir, Data, Router, Query }: SeriesContext) {
   const [ChapterId, SetChapterId] = useState(Query.get("Chapter") ?? undefined);
   // Text typed in this visit, by chapter id; it wins over what was read from disk.
   const [Drafts, SetDrafts] = useState<Record<string, string>>({});
@@ -163,7 +163,7 @@ function Desk({ Dir, Data, Router, Query, Navigation }: SeriesContext) {
         SaveState: Save,
         OnRetrySave: () => void Flush(),
       }}
-      Navigation={Navigation({ ChapterId: Chapter.Id, OnOpenChapter: OpenChapter })}
+      Navigation={<SeriesNavigation Dir={Dir} Data={Data} ChapterId={Chapter.Id} OnOpenChapter={OpenChapter} />}
       PanelLabel="Character sheet"
       Panel={
         <ChapterCharacters
