@@ -8,6 +8,7 @@ const Body = TextStyles[TextStyle.BodyMd];
 const Rules = `
 ${FontFaceRules}
 *, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; }
 html, body { margin: 0; background: ${Color.Desk}; color: ${Color.Ink}; }
 body {
   font-family: ${Body.fontFamily};
@@ -16,7 +17,7 @@ body {
   line-height: ${Body.lineHeight};
 }
 button, input, textarea, select { font: inherit; color: inherit; }
-::selection { background: ${Color.TerracottaSoft}; color: ${Color.Ink}; }
+::selection { background: ${Color.AccentSoft}; color: ${Color.Ink}; }
 ::placeholder { color: ${Color.InkMuted}; opacity: 1; }
 dialog::backdrop { background: ${Overlay.Scrim}; }
 @media (prefers-reduced-motion: reduce) {

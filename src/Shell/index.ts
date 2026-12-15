@@ -11,6 +11,7 @@ export {
   type BookEntry,
   type BookMentions,
   BookLabel,
+  RomanNumeral,
   type ChapterEntry,
   type ChapterMention,
   ChapterLabel,

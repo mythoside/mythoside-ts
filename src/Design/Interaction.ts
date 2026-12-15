@@ -1,10 +1,13 @@
 import type { CSSProperties } from "react";
 import { Color, Duration, Easing, Opacity, Size } from "@/Design/Tokens";
 
-/** DESIGN.md › States › Focus, applied when useInteraction reports focus-visible. */
-export function FocusRing(IsFocusVisible: boolean): CSSProperties {
+/**
+ * DESIGN.md › States › Focus, applied when useInteraction reports focus-visible.
+ * Controls on the light manuscript page pass ManuscriptFocusRing.
+ */
+export function FocusRing(IsFocusVisible: boolean, Tint: Color = Color.FocusRing): CSSProperties {
   return IsFocusVisible
-    ? { outline: `${Size.FocusRingWidth}px solid ${Color.FocusRing}`, outlineOffset: Size.FocusRingOffset }
+    ? { outline: `${Size.FocusRingWidth}px solid ${Tint}`, outlineOffset: Size.FocusRingOffset }
     : { outline: "none" };
 }
 

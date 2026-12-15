@@ -40,7 +40,7 @@ export function ManuscriptEditor({ Value, Label, OnChange, OnBlur }: ManuscriptE
             inset: 0,
             margin: 0,
             padding: `${Spacing.Md}px 0`,
-            color: Color.InkMuted,
+            color: Color.ManuscriptInkMuted,
             fontStyle: "italic",
             pointerEvents: "none",
           }}

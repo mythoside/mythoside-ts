@@ -45,7 +45,7 @@ export function ComponentGallery() {
       <h1 style={{ ...TextStyles[TextStyle.DisplayLg], margin: 0 }}>Components</h1>
       <nav aria-label="Screen specimens" style={{ display: "flex", gap: Spacing.Lg }}>
         {Specimens.map((Specimen) => (
-          <Link key={Specimen.Href} href={Specimen.Href} style={{ color: Color.TerracottaInk }}>
+          <Link key={Specimen.Href} href={Specimen.Href} style={{ color: Color.Accent }}>
             {Specimen.Label}
           </Link>
         ))}

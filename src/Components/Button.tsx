@@ -19,6 +19,8 @@ type ButtonProps = NativeProps & {
   Variant?: ButtonVariant;
   /** Leading icon (button-with-icon). */
   Icon?: ReactNode;
+  /** The 44px button for a screen's main actions (landing, series overview). */
+  IsLarge?: boolean;
   children: ReactNode;
 };
 
@@ -26,7 +28,7 @@ type ButtonProps = NativeProps & {
 type IconButtonProps = NativeProps & { Icon: ReactNode; "aria-label": string };
 
 const VariantStyles: Readonly<Record<ButtonVariant, CSSProperties>> = {
-  [ButtonVariant.Primary]: { background: Color.Terracotta, borderColor: Color.TerracottaInk, color: Color.OnPrimary },
+  [ButtonVariant.Primary]: { background: Color.Primary, borderColor: Color.Primary, color: Color.OnPrimary },
   [ButtonVariant.Secondary]: { background: Color.Paper, borderColor: Color.BorderControl, color: Color.Ink },
   [ButtonVariant.Danger]: { background: Color.Danger, borderColor: Color.Danger, color: Color.OnDanger },
 };
@@ -47,7 +49,14 @@ const BaseStyle: Readonly<CSSProperties> = {
   transition: StateTransition("background-color"),
 };
 
-export function Button({ Variant = ButtonVariant.Secondary, Icon, children, type = "button", ...Rest }: ButtonProps) {
+export function Button({
+  Variant = ButtonVariant.Secondary,
+  Icon,
+  IsLarge = false,
+  children,
+  type = "button",
+  ...Rest
+}: ButtonProps) {
   const { IsHovered, IsFocusVisible, Handlers } = useInteraction(Rest.disabled);
 
   // DESIGN.md defines no hover for filled buttons; the paper one follows the
@@ -63,7 +72,8 @@ export function Button({ Variant = ButtonVariant.Secondary, Icon, children, type
         ...BaseStyle,
         ...VariantStyles[Variant],
         ...HoverBackground,
-        padding: `0 ${Spacing.Md}px`,
+        padding: `0 ${IsLarge ? Spacing.Lg : Spacing.Md}px`,
+        ...(IsLarge ? { height: Size.ButtonHeightLg, fontWeight: FontWeight.Semibold } : {}),
         ...FocusRing(IsFocusVisible),
         ...(Rest.disabled ? DisabledStyle : {}),
       }}

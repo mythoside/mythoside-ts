@@ -13,7 +13,7 @@ type ManuscriptSheetProps = {
 };
 
 /**
- * The white manuscript page on the desk (DESIGN.md › Manuscript editor): the
+ * The light manuscript page on the dark desk (DESIGN.md › Manuscript editor): the
  * 68ch prose-lg text column plus its side padding.
  */
 export function ManuscriptSheet({ BookLabel, Title, children }: ManuscriptSheetProps) {
@@ -30,9 +30,9 @@ export function ManuscriptSheet({ BookLabel, Title, children }: ManuscriptSheetP
         width: "100%",
         maxWidth: `calc(${Measure.Prose} + ${2 * Layout.ManuscriptSheetPadding}px)`,
         padding: `${Spacing.Xxl}px ${Layout.ManuscriptSheetPadding}px`,
-        background: Color.Paper,
-        color: Color.Ink,
-        border: `${Size.BorderWidth}px solid ${Color.Border}`,
+        background: Color.Manuscript,
+        color: Color.ManuscriptInk,
+        border: `${Size.BorderWidth}px solid ${Color.ManuscriptBorder}`,
         borderRadius: Radius.Lg,
         boxShadow: Shadow.Sheet,
       }}
@@ -43,15 +43,15 @@ export function ManuscriptSheet({ BookLabel, Title, children }: ManuscriptSheetP
           flexDirection: "column",
           gap: Spacing.Xs,
           paddingBottom: Spacing.Md,
-          borderBottom: `${Size.BorderWidth}px solid ${Color.Border}`,
+          borderBottom: `${Size.BorderWidth}px solid ${Color.ManuscriptBorder}`,
         }}
       >
-        <span style={{ ...TextStyles[TextStyle.LabelMd], color: Color.InkMuted }}>{BookLabel}</span>
+        <span style={{ ...TextStyles[TextStyle.LabelMd], color: Color.ManuscriptInkMuted }}>{BookLabel}</span>
         <h1 style={{ ...TextStyles[TextStyle.ProseTitle], margin: 0 }}>{Title}</h1>
       </header>
 
       {IsEmpty ? (
-        <p style={{ margin: 0, padding: `${Spacing.Md}px 0`, color: Color.InkMuted, fontStyle: "italic" }}>
+        <p style={{ margin: 0, padding: `${Spacing.Md}px 0`, color: Color.ManuscriptInkMuted, fontStyle: "italic" }}>
           {EmptyChapterPrompt}
         </p>
       ) : (

@@ -17,8 +17,10 @@ export enum Layout {
   /** The desk around the manuscript sheet never shrinks below this. */
   ManuscriptMinDeskWidth = 720,
 
-  /** Stationery sheet on the landing screen. */
-  LandingSheetWidth = 512,
+  /** Welcome column on the left of the landing screen. */
+  LandingIntroWidth = 440,
+  /** The shelf of series covers on the right of the landing screen, before it wraps. */
+  LandingShelfWidth = 520,
 
   /** Content column of the series overview, padding included. */
   SeriesOverviewWidth = 1024,

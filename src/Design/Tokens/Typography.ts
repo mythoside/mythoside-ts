@@ -6,9 +6,9 @@ import type { CSSProperties } from "react";
  * only render if a font file fails to load.
  */
 export enum FontFamily {
-  /** App chrome: navigation, labels, buttons, screen titles. */
+  /** App chrome: navigation, labels, buttons, counts. */
   Sans = '"Inter", system-ui, sans-serif',
-  /** Manuscript prose: chapter titles, body, biographies, excerpts. */
+  /** Screen titles and headings, manuscript prose, biographies, excerpts. */
   Serif = '"Newsreader", Georgia, serif',
 }
 
@@ -25,12 +25,14 @@ export enum Measure {
 
 /** Text style names from DESIGN.md › Typography (YAML keys). */
 export enum TextStyle {
+  DisplayXl = "display-xl",
   DisplayLg = "display-lg",
   HeadlineLg = "headline-lg",
   HeadlineMd = "headline-md",
   TitleMd = "title-md",
   BodyMd = "body-md",
   LabelMd = "label-md",
+  Eyebrow = "eyebrow",
   ProseTitle = "prose-title",
   ProseLg = "prose-lg",
   ProseMd = "prose-md",
@@ -38,26 +40,32 @@ export enum TextStyle {
 
 // An enum member can't hold an object, so the style values live in a record keyed by the enum.
 export const TextStyles: Readonly<Record<TextStyle, CSSProperties>> = {
+  [TextStyle.DisplayXl]: {
+    fontFamily: FontFamily.Serif,
+    fontSize: 60,
+    fontWeight: FontWeight.Medium,
+    lineHeight: "64px",
+    letterSpacing: "-0.6px",
+  },
   [TextStyle.DisplayLg]: {
-    fontFamily: FontFamily.Sans,
-    fontSize: 29,
-    fontWeight: FontWeight.Semibold,
-    lineHeight: "36px",
-    letterSpacing: "-0.5px",
+    fontFamily: FontFamily.Serif,
+    fontSize: 44,
+    fontWeight: FontWeight.Medium,
+    lineHeight: "50px",
+    letterSpacing: "-0.4px",
   },
   [TextStyle.HeadlineLg]: {
-    fontFamily: FontFamily.Sans,
-    fontSize: 24,
-    fontWeight: FontWeight.Semibold,
-    lineHeight: "30px",
-    letterSpacing: "-0.35px",
+    fontFamily: FontFamily.Serif,
+    fontSize: 30,
+    fontWeight: FontWeight.Medium,
+    lineHeight: "36px",
+    letterSpacing: "-0.2px",
   },
   [TextStyle.HeadlineMd]: {
-    fontFamily: FontFamily.Sans,
-    fontSize: 20,
-    fontWeight: FontWeight.Semibold,
-    lineHeight: "26px",
-    letterSpacing: "-0.2px",
+    fontFamily: FontFamily.Serif,
+    fontSize: 24,
+    fontWeight: FontWeight.Medium,
+    lineHeight: "30px",
   },
   [TextStyle.TitleMd]: {
     fontFamily: FontFamily.Sans,
@@ -77,6 +85,14 @@ export const TextStyles: Readonly<Record<TextStyle, CSSProperties>> = {
     fontWeight: FontWeight.Medium,
     lineHeight: "16px",
     letterSpacing: "0.15px",
+  },
+  [TextStyle.Eyebrow]: {
+    fontFamily: FontFamily.Sans,
+    fontSize: 12,
+    fontWeight: FontWeight.Semibold,
+    lineHeight: "16px",
+    letterSpacing: "1.9px",
+    textTransform: "uppercase",
   },
   [TextStyle.ProseTitle]: {
     fontFamily: FontFamily.Serif,
