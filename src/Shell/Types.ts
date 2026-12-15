@@ -72,8 +72,8 @@ const Numerals: readonly [number, string][] = [
   [1, "I"],
 ];
 
-/** "Book I · Embergate", from the book's zero-based position in the series. */
-export function BookLabel(Index: number, Title: string): string {
+/** The roman numeral of a book's zero-based position in the series: 0 → "I". */
+export function RomanNumeral(Index: number): string {
   let Rest = Index + 1;
   let Numeral = "";
   for (const [Value, Letters] of Numerals) {
@@ -82,5 +82,10 @@ export function BookLabel(Index: number, Title: string): string {
       Rest -= Value;
     }
   }
-  return `Book ${Numeral} · ${Title}`;
+  return Numeral;
+}
+
+/** "Book I · Embergate", from the book's zero-based position in the series. */
+export function BookLabel(Index: number, Title: string): string {
+  return `Book ${RomanNumeral(Index)} · ${Title}`;
 }

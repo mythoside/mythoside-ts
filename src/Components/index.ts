@@ -1,3 +1,4 @@
+export { CardCover, ShelfCover } from "./BookCover";
 export { Breadcrumb, type BreadcrumbItem } from "./Breadcrumb";
 export { Button, ButtonVariant, IconButton } from "./Button";
 export { Card } from "./Card";

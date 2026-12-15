@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { Button, ButtonVariant, Card, EmptyState, Icon, IconName, type SaveState } from "@/Components";
+import { Button, ButtonVariant, Card, CardCover, EmptyState, Icon, IconName, type SaveState } from "@/Components";
 import { FocusRing } from "@/Design/Interaction";
 import { Surface, SurfaceProvider } from "@/Design/Surface";
 import {
@@ -16,7 +16,7 @@ import {
   TextStyles,
 } from "@/Design/Tokens";
 import { useInteraction } from "@/Hooks/useInteraction";
-import { BookLabel, CountLabel, ReferencePage, TopBar, TotalWordCountLabel, WordCountLabel } from "@/Shell";
+import { CountLabel, ReferencePage, RomanNumeral, TopBar, TotalWordCountLabel, WordCountLabel } from "@/Shell";
 
 /** One book of the series, as its card shows it. */
 export type OverviewBook = {
@@ -56,6 +56,16 @@ const Muted: CSSProperties = { ...TextStyles[TextStyle.LabelMd], color: Color.In
 
 const SectionStyle: CSSProperties = { display: "flex", flexDirection: "column", gap: Spacing.Md };
 
+/** Read by screen readers, hidden on screen. */
+const VisuallyHidden: CSSProperties = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  overflow: "hidden",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+};
+
 const HeadingStyle: CSSProperties = { ...TextStyles[TextStyle.HeadlineMd], color: Color.Ink, margin: 0 };
 
 const References: readonly {
@@ -88,7 +98,7 @@ const References: readonly {
   },
 ];
 
-/** A quiet text link: `label-md` ink at weight 500, underlined on hover. */
+/** A quiet text link: `label-md` gilt at weight 500, underlined on hover. */
 function TextLink({ OnOpen, children }: { OnOpen?: () => void; children: ReactNode }) {
   const { IsHovered, IsFocusVisible, Handlers } = useInteraction();
 
@@ -104,7 +114,7 @@ function TextLink({ OnOpen, children }: { OnOpen?: () => void; children: ReactNo
         background: "transparent",
         border: "none",
         borderRadius: Radius.Sm,
-        color: Color.Ink,
+        color: Color.Accent,
         cursor: "pointer",
         textDecoration: IsHovered ? "underline" : "none",
         textUnderlineOffset: Spacing.Xs,
@@ -136,49 +146,48 @@ function BookCard({
     <article
       style={{
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        gap: Spacing.Md,
+        gap: Spacing.Lg,
         padding: Spacing.Lg,
         background: Color.Stationery,
         border: `${Size.BorderWidth}px solid ${Color.Border}`,
         borderRadius: Radius.Lg,
       }}
     >
+      <CardCover Title={Book.Title} Numeral={RomanNumeral(Index)} Index={Index} />
       <SurfaceProvider Value={Surface.Stationery}>
-        <div style={{ display: "flex", flexDirection: "column", gap: Spacing.Sm }}>
-          <header style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: Spacing.Md }}>
-            <h3 style={{ ...TextStyles[TextStyle.TitleMd], color: Color.Ink, margin: 0 }}>
-              {BookLabel(Index, Book.Title)}
-            </h3>
-            <span style={{ ...Muted, ...TabularNumbers, whiteSpace: "nowrap" }}>
-              {CountLabel(Book.ChapterCount, "chapter", "chapters")} · {CountLabel(Book.WordCount, "word", "words")}
-            </span>
-          </header>
+        <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: Spacing.Sm }}>
+          <h3 style={{ ...TextStyles[TextStyle.HeadlineMd], color: Color.Ink, margin: 0 }}>
+            <span style={VisuallyHidden}>{`Book ${RomanNumeral(Index)}: `}</span>
+            {Book.Title}
+          </h3>
+          <span style={{ ...Muted, ...TabularNumbers }}>
+            {CountLabel(Book.ChapterCount, "chapter", "chapters")} · {CountLabel(Book.WordCount, "word", "words")}
+          </span>
           {Book.Synopsis && (
-            <p style={{ ...TextStyles[TextStyle.BodyMd], color: Color.InkMuted, margin: 0 }}>{Book.Synopsis}</p>
+            <p style={{ ...TextStyles[TextStyle.ProseMd], color: Color.InkMuted, margin: 0 }}>{Book.Synopsis}</p>
+          )}
+          {HasFooter && (
+            <footer
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: Spacing.Md,
+                marginTop: "auto",
+                paddingTop: Spacing.Sm,
+                borderTop: `${Size.BorderWidth}px solid ${Color.Border}`,
+              }}
+            >
+              <span style={Muted}>{Book.LastEdited && `Last edited ${Book.LastEdited}`}</span>
+              {Resume && (
+                <TextLink OnOpen={OnOpenChapter && (() => OnOpenChapter(Book.Id, Resume.Id))}>
+                  Open {Resume.Label}
+                </TextLink>
+              )}
+              {OffersFirstChapter && <TextLink OnOpen={() => OnNewChapter(Book.Id)}>Add the first chapter</TextLink>}
+            </footer>
           )}
         </div>
-        {HasFooter && (
-          <footer
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: Spacing.Md,
-              paddingTop: Spacing.Sm,
-              borderTop: `${Size.BorderWidth}px solid ${Color.Border}`,
-            }}
-          >
-            <span style={Muted}>{Book.LastEdited && `Last edited ${Book.LastEdited}`}</span>
-            {Resume && (
-              <TextLink OnOpen={OnOpenChapter && (() => OnOpenChapter(Book.Id, Resume.Id))}>
-                Open {Resume.Label}
-              </TextLink>
-            )}
-            {OffersFirstChapter && <TextLink OnOpen={() => OnNewChapter(Book.Id)}>Add the first chapter</TextLink>}
-          </footer>
-        )}
       </SurfaceProvider>
     </article>
   );
@@ -196,15 +205,16 @@ function ReferenceCard({
 }) {
   return (
     <Card IsElevated OnOpen={OnOpen}>
-      <span style={{ display: "flex", flexDirection: "column", gap: Spacing.Md }}>
-        <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <span style={{ display: "flex", flexDirection: "column", gap: Spacing.Sm }}>
+        <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: Spacing.Md }}>
+          <span style={{ ...TextStyles[TextStyle.DisplayLg], ...TabularNumbers, color: Color.Accent }}>{Count}</span>
           <Icon Name={Reference.Icon} Dimension={Size.IconMd} Tint={Color.InkMuted} />
-          <span style={{ ...Muted, ...TabularNumbers }}>{Reference.Count(Count)}</span>
         </span>
-        <span style={{ display: "flex", flexDirection: "column", gap: Spacing.Xs }}>
-          <span style={{ ...TextStyles[TextStyle.TitleMd], color: Color.Ink }}>{Reference.Title}</span>
-          <span style={{ ...TextStyles[TextStyle.BodyMd], color: Color.InkMuted }}>{Reference.Summary}</span>
+        <span style={{ ...TextStyles[TextStyle.TitleMd], fontWeight: FontWeight.Semibold, color: Color.Ink }}>
+          {Reference.Title}
+          <span style={VisuallyHidden}>{`, ${Reference.Count(Count)}`}</span>
         </span>
+        <span style={{ ...TextStyles[TextStyle.BodyMd], color: Color.InkMuted }}>{Reference.Summary}</span>
       </span>
     </Card>
   );
@@ -260,14 +270,21 @@ export function SeriesOverview({
         }}
       >
         <section
-          style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: Spacing.Xl }}
+          style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: Spacing.Xl }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: Spacing.Sm, maxWidth: Layout.SeriesIntroWidth }}>
-            <h1 style={{ ...TextStyles[TextStyle.DisplayLg], color: Color.Ink, margin: 0 }}>{Title}</h1>
-            {Intro && <p style={{ ...TextStyles[TextStyle.ProseMd], color: Color.InkMuted, margin: 0 }}>{Intro}</p>}
+          <div style={{ display: "flex", flexDirection: "column", gap: Spacing.Md, maxWidth: Layout.SeriesIntroWidth }}>
+            <p style={{ ...TextStyles[TextStyle.Eyebrow], color: Color.Accent, margin: 0 }}>
+              {HasBooks ? `Series · ${CountLabel(Books.length, "book", "books")}` : "New series"}
+            </p>
+            <h1 style={{ ...TextStyles[TextStyle.DisplayXl], color: Color.Ink, margin: 0 }}>{Title}</h1>
+            {Intro && (
+              <p style={{ ...TextStyles[TextStyle.ProseLg], fontStyle: "italic", color: Color.InkMuted, margin: 0 }}>
+                {Intro}
+              </p>
+            )}
           </div>
           {HasBooks && (
-            <Button Variant={ButtonVariant.Primary} onClick={OnContinueWriting}>
+            <Button Variant={ButtonVariant.Primary} IsLarge onClick={OnContinueWriting}>
               Continue writing
             </Button>
           )}

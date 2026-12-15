@@ -32,7 +32,7 @@ export function ListRow({ Title, Meta, Leading, Trailing, Current, OnOpen }: Lis
   const IsCurrent = Current !== undefined;
 
   // An active row keeps its look on hover.
-  const Background = IsCurrent ? Color.TerracottaSoft : Row.IsHovered ? HoverColor : "transparent";
+  const Background = IsCurrent ? Color.AccentSoft : Row.IsHovered ? HoverColor : "transparent";
 
   return (
     <div
@@ -45,7 +45,7 @@ export function ListRow({ Title, Meta, Leading, Trailing, Current, OnOpen }: Lis
         borderRadius: Radius.Default,
         background: Background,
         // The 3px leading bar, clipped by the row's corner radius.
-        boxShadow: IsCurrent ? `inset ${Size.ActiveBarWidth}px 0 0 ${Color.TerracottaInk}` : "none",
+        boxShadow: IsCurrent ? `inset ${Size.ActiveBarWidth}px 0 0 ${Color.Accent}` : "none",
         transition: StateTransition("background-color"),
       }}
     >

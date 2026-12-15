@@ -5,6 +5,8 @@
 export enum Size {
   /** Buttons, including the square icon-button hit area. */
   ButtonHeight = 32,
+  /** The main actions of the landing screen and the series overview. */
+  ButtonHeightLg = 44,
   IconButton = 32,
   /** Single-line inputs (proposed). */
   InputHeight = 36,
@@ -24,6 +26,17 @@ export enum Size {
   /** Character mention underline in prose. */
   MentionUnderlineThickness = 1,
   MentionUnderlineOffset = 3,
+
+  /** A series cover standing on the landing shelf; later covers step down in height. */
+  ShelfCoverWidth = 144,
+  ShelfCoverHeight = 288,
+  /** The book cover on a series overview card. */
+  CardCoverWidth = 112,
+  CardCoverHeight = 164,
+  /** The shelf board under the landing covers. */
+  ShelfThickness = 10,
+  /** Gilt rules and spine shade on a cover. */
+  CoverRuleWidth = 1,
 }
 
 /** Lucide icon stroke width. */

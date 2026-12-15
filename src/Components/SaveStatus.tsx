@@ -52,7 +52,7 @@ export function SaveStatus({ State, OnRetry }: SaveStatusProps) {
                 background: "transparent",
                 border: "none",
                 borderRadius: Radius.Sm,
-                color: Color.TerracottaInk,
+                color: Color.Accent,
                 textDecoration: Retry.IsHovered ? "underline" : "none",
                 cursor: "pointer",
                 ...FocusRing(Retry.IsFocusVisible),
