@@ -1,5 +1,9 @@
 name: PR Labeler
 
+# Labels a pull request by the paths it changes. It uses only the gh CLI
+# that ships on the runner, so it needs no third-party action. It never
+# checks out or runs code from the pull request.
+
 on:
   pull_request_target:
     types: [opened, synchronize, reopened]
@@ -14,7 +18,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Apply path-based labels
-        uses: actions/labeler@v5
-        with:
-          repo-token: "${{ secrets.GITHUB_TOKEN }}"
-          sync-labels: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # In these patterns * also matches "/", so "src/*.tsx" covers every folder under src.
+          Rules=(
+            "area: tauri|src-tauri/*"
+            "area: editor|src/Shell/WritingDesk.tsx src/Shell/ManuscriptSheet.tsx src/Components/Mention.tsx src/Components/SaveStatus.tsx src/app/Gallery/WritingDesk/*"
+            "area: worldbuilding|src/Shell/CharacterSummary.tsx src/Shell/ContextPanel.tsx src/Shell/NavigationSidebar.tsx"
+            "area: design-system|src/Design/* src/Components/* src/app/ComponentGallery.tsx src/app/Gallery/* DESIGN.md"
+            "documentation|*.md"
+            "ci|.github/*"
+            "dependencies|package.json package-lock.json src-tauri/Cargo.toml src-tauri/Cargo.lock"
+            "rust|src-tauri/*.rs"
+            "javascript|src/*.ts src/*.tsx src/*.js src/*.jsx next.config.ts eslint.config.mjs tsconfig.json"
+          )
+
+          mapfile -t Files < <(gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/files" --jq '.[].filename')
+          mapfile -t Current < <(gh api "repos/$GH_REPO/issues/$PR_NUMBER/labels" --jq '.[].name')
+
+          set -f # keep the patterns from expanding against the runner's files
+          for Rule in "${Rules[@]}"; do
+            Label="${Rule%%|*}"
+            Matched=false
+            for File in "${Files[@]}"; do
+              for Pattern in ${Rule#*|}; do
+                if [[ "$File" == $Pattern ]]; then Matched=true; break 2; fi
+              done
+            done
+
+            Has=false
+            for Name in "${Current[@]}"; do [[ "$Name" == "$Label" ]] && Has=true; done
+
+            if $Matched && ! $Has; then
+              echo "Adding: $Label"
+              gh api -X POST "repos/$GH_REPO/issues/$PR_NUMBER/labels" -f "labels[]=$Label" --silent
+            elif ! $Matched && $Has; then
+              echo "Removing: $Label"
+              gh api -X DELETE "repos/$GH_REPO/issues/$PR_NUMBER/labels/$(jq -rn --arg L "$Label" '$L|@uri')" --silent
+            fi
+          done
